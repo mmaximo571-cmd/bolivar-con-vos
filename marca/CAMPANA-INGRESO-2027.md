@@ -65,7 +65,7 @@ estadísticas de la cuenta si dicen otra cosa.
 
 ## 4. Los carruseles, placa por placa
 
-> **1/12: el C2, el C3 y el C4 se reescribieron** para llevar a la app y a armarse la cuenta, con hooks nuevos. Los textos que valen son los de [`docs/prompts/PROMPT-TEXTOS-C2-C4.md`](../docs/prompts/PROMPT-TEXTOS-C2-C4.md); los de abajo quedan como primera versión.
+> **1/12: el C2, el C3 y el C4 se reescribieron** para llevar a la app y a armarse la cuenta, con hooks nuevos. Los textos que valen, con las ocho historias nuevas, son los de [`docs/prompts/PROMPT-TEXTOS-INGRESO-2027.md`](../docs/prompts/PROMPT-TEXTOS-INGRESO-2027.md); los de abajo y los del punto 5 quedan como primera versión.
 
 Reglas para las 32 placas: titular en Archivo Black, en dos o tres
 renglones cortados a mano; **una palabra en rojo** por placa; el resto en
