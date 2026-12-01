@@ -50,7 +50,7 @@ mucho entre fuentes: se toman como dirección, no como meta.
 | Día | Feed | Historias | Bio |
 |---|---|---|---|
 | **mié 2/12** | **C1 · Anotate antes del 11/12** | H1 cuenta regresiva · H2 encuesta | `ingreso/?de=bio-c1#tramite` |
-| **vie 4/12** | **C2 · Tu ingreso, de hoy a marzo** | H3 instalala | `primeros-pasos/?de=bio-c2#instalar` |
+| **vie 4/12** | **C2 · Tu ingreso, de hoy a marzo** | H3 instalala | `mi/?crear&de=bio-c2` |
 | sáb 5/12 | | H4 quiz «¿qué es una correlativa?» | |
 | **dom 6/12** | **C3 · Las palabras de marzo** | H5 encuesta «¿sos de La Plata?» + Cómo llegar | `glosario/?de=bio-c3` |
 | lun 7/12 | | H6 «hoy y mañana la facu no atiende» | |
@@ -64,6 +64,8 @@ estadísticas de la cuenta si dicen otra cosa.
 ---
 
 ## 4. Los carruseles, placa por placa
+
+> **1/12: el C2, el C3 y el C4 se reescribieron** para llevar a la app y a armarse la cuenta, con hooks nuevos. Los textos que valen son los de [`docs/prompts/PROMPT-TEXTOS-C2-C4.md`](../docs/prompts/PROMPT-TEXTOS-C2-C4.md); los de abajo quedan como primera versión.
 
 Reglas para las 32 placas: titular en Archivo Black, en dos o tres
 renglones cortados a mano; **una palabra en rojo** por placa; el resto en

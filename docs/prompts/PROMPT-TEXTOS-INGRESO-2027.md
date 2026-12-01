@@ -64,6 +64,8 @@ Te paso los textos de la campaña «Ingreso 2027» de la Agrupación Simón Bol�
 
 ---
 
+> Ojo: el C2, el C3 y el C4 de este archivo son la primera versión. Los que valen están en `PROMPT-TEXTOS-C2-C4.md`.
+
 ## C2 · Tu ingreso, de hoy a marzo (sale el viernes 4/12)
 
 **1 · Portada**
