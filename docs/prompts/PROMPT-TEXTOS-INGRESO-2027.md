@@ -41,7 +41,7 @@ E · SOLO LETRA         F · COMPARTE POST      G · CAPTURA
 │ HOOK       │         │ PALABRA    │         │ PALABRA    │
 │ GRANDE     │         │ ┌────────┐ │         │  ┌──────┐  │
 │ PALABRA    │         │ │portada │ │         │  │ cel  │  │
-│ chico      │         │ │inclinada│ │        │  │      │  │
+│ chico      │         │ │del post│ │         │  │      │  │
 │            │         │ └────────┘ │         │  └──────┘  │
 │ [sticker]  │         │ [sticker]  │         │ [sticker]  │
 │ (libre)    │         │ (libre)    │         │ (libre)    │
