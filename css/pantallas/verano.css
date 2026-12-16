@@ -99,3 +99,10 @@
 @media (min-width:720px){
   .vr-materias{grid-template-columns:1fr 1fr}
 }
+
+/* El enlace al formulario adentro del recuadro amarillo: la misma tinta
+   del texto, subrayado. El celeste de los enlaces cae a 2,8 sobre el
+   amarillo y ahí no se lee. */
+.vr-clave a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+.vr-formulario{margin:0 0 16px}
