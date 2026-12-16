@@ -759,6 +759,23 @@ body.antes-de-entrar{ padding-bottom:0 }
 .decilo-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
 .decilo-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
+/* ---------- Cursadas de verano (16/12/2026) ----------
+   La misma forma que Decilo y el Feriazo, en el celeste hondo de la
+   marca: el blanco encima da 7,7 y el amarillo del título 6,1. Los dos
+   colores son de marca y no se dan vuelta de noche. */
+.verano-puerta{
+  display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;
+  margin:4px 0 14px;padding:14px 16px;
+  background:var(--celeste-hondo);color:#FFFFFF;text-decoration:none;
+  border:2px solid var(--tinta-borde);border-radius:var(--radio);box-shadow:var(--sombra)
+}
+.verano-puerta > :not(.cuadro-flecha){grid-column:1}
+.verano-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.verano-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px;color:var(--amarillo)}
+.verano-bajada{font-size:var(--letra-nota);line-height:1.35}
+.verano-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
+.verano-puerta:active{transform:translate(2px, 2px);box-shadow:none}
+
 /* ---------- Feriazo (24/10/2026) ----------
    La misma forma que Decilo, en amarillo: es para mirar, no para
    escribirle al centro. `--sobre-color` es la tinta que va arriba del
@@ -888,6 +905,7 @@ body.antes-de-entrar{ padding-bottom:0 }
 [data-ingreso="si"] #cuenta-parciales,
 [data-ingreso="si"] #congreso-destacado,
 [data-ingreso="si"] .decilo-puerta,
+[data-ingreso="si"] .verano-puerta,
 [data-ingreso="si"] .lme,
 [data-ingreso="si"] .feriazo-puerta,
 [data-ingreso="si"] #kit-titulo,

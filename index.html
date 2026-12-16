@@ -322,6 +322,23 @@ setTimeout(function(){
       <div class="esq-cuadro"></div>
     </div>
 
+    <!-- CURSADAS DE VERANO (16/12/2026). Va primera, pegada a los
+         accesos, porque es de temporada y tiene fecha: la inscripción a
+         las intensivas es el 1 y 2 de febrero. En celeste hondo para
+         que no se confunda con Decilo (negro) ni con el Feriazo
+         (amarillo). Un link entero, sin JavaScript; el guion de al lado
+         la saca cuando terminan las propuestas (la última es el 24/3). -->
+    <a class="verano-puerta" href="verano/">
+      <span class="verano-ceja">Cursadas de verano 2027</span>
+      <span class="verano-titulo">+25 propuestas de verano</span>
+      <span class="verano-bajada">Cursadas intensivas, preparación de finales y acompañamientos. Horarios y cómo anotarte.</span>
+      <span class="cuadro-flecha" aria-hidden="true">→</span>
+    </a>
+    <script>
+      if (Date.now() > Date.parse('2027-03-25T00:00:00-03:00'))
+        document.currentScript.previousElementSibling.remove();
+    </script>
+
     <!-- DECILO (15/10/2026). El buzón abre: hasta acá estaba publicado
          sin enlazar porque no había bandeja que contestara. Va pegado a
          los accesos y no en la fila de secciones (decisión del 10/10),
@@ -2442,7 +2459,7 @@ addEventListener('pageshow', function(ev){
      con un armazón de ayer, movimiento.js puede no estar. */
   if (typeof entrarAlLlegar === 'function'){
     entrarAlLlegar(zonaFondo,
-      '.titulo-seccion, .decilo-puerta, .lme, .feriazo-puerta, #kit > *, #novedades > .tarjeta, .calendario, .carrusel',
+      '.titulo-seccion, .verano-puerta, .decilo-puerta, .lme, .feriazo-puerta, #kit > *, #novedades > .tarjeta, .calendario, .carrusel',
       { soloAbajo: true });
   }
   const tituloRes  = document.getElementById('titulo-resultados');

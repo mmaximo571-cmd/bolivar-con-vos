@@ -835,7 +835,11 @@ const INDICE_PIE = SECCIONES.concat([
   /* Los instructivos (24/10/2026): para quien empieza en 2027 y para
      quien nunca supo que la campana existía. Desde acá la encuentra el
      buscador del inicio («cómo se usa», «instalar», «tutorial»). */
-  { id:'primeros-pasos', texto:'La app, paso a paso', url:RAIZ+'primeros-pasos/' }
+  { id:'primeros-pasos', texto:'La app, paso a paso', url:RAIZ+'primeros-pasos/' },
+  /* Las cursadas de verano 2027 (16/12/2026). Tiene su puerta en el
+     inicio hasta el 24/3; acá queda para que el buscador conteste a
+     «verano», «intensiva» o «cursadas». */
+  { id:'verano', texto:'Cursadas de verano 2027', url:RAIZ+'verano/' }
 ]);
 
 /* Los sistemas de la facultad y de la universidad. No son de la app:
