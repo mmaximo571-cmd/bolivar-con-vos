@@ -172,6 +172,15 @@
        o no hay `lib/voy.js`— se muestra como cualquier enlace. */
     const waAlAnotarse = conVoy && esGrupo && esEnlaceDeWhatsApp(p.link_url);
 
+    /* Un enlace a otra pantalla de la app (las cursadas de verano,
+       16/12/2026) se abre acá mismo. Con `target="_blank"`, en la app
+       instalada salía al navegador: otra ventana, sin la barra de abajo
+       y sin forma clara de volver. */
+    const enlaceDeLaApp = u => {
+      try { return new URL(u, location.href).origin === location.origin; }
+      catch(e){ return false; }
+    };
+
     contenido.innerHTML = `
       <a href="./" style="display:inline-block;margin-top:18px;font-family:var(--fuente-sub);
          font-size:var(--letra-nota);text-transform:uppercase;letter-spacing:.06em;
@@ -205,8 +214,11 @@
 
       ${p.cuerpo ? `<div style="font-size:16.5px;line-height:1.5">${escMulti(p.cuerpo)}</div>` : ''}
 
-      ${p.link_url && !waAlAnotarse ? `<a class="boton ancho oscuro" style="margin-top:20px"
-          href="${esc(urlSegura(p.link_url))}" target="_blank" rel="noopener">Abrir el enlace ↗</a>` : ''}
+      ${p.link_url && !waAlAnotarse ? (enlaceDeLaApp(p.link_url)
+        ? `<a class="boton ancho oscuro" style="margin-top:20px"
+            href="${esc(urlSegura(p.link_url))}">Ver todo en la app →</a>`
+        : `<a class="boton ancho oscuro" style="margin-top:20px"
+            href="${esc(urlSegura(p.link_url))}" target="_blank" rel="noopener">Abrir el enlace ↗</a>`) : ''}
 
       ${p.suspendido ? '' : htmlAgendarlo(p)}
 

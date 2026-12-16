@@ -629,4 +629,14 @@ todo una entrada con el número, la fecha y el porqué.
    hoja (`css/pantallas/cartografias.css`) y sus guiones no van a la
    lista: los baja quien entre. Sin número nuevo, el pie y el buscador
    no sabrían que existe. */
+/* v112 (16/12/2026) Las cursadas de verano 2027 (`verano/`). Salta
+   v111 a propósito: ese número es de la guardia del desfase (PR #13),
+   que estaba abierta al mismo tiempo. Del armazón cambia solo
+   `app.js`: suma la pantalla al índice del pie, que es también de
+   donde sale el buscador del inicio. El inicio estrena la
+   puerta `.verano-puerta`, cuyo estilo está en `css/pantallas/inicio.css`:
+   esa hoja no es del armazón pero queda guardada por la regla del final,
+   y sin número nuevo la primera visita la serviría vieja y la puerta se
+   vería sin estilo. La pantalla, su hoja (`css/pantallas/verano.css`) y
+   las placas (`imagenes/verano/`) no van a la lista: las baja quien entre. */
 ```
