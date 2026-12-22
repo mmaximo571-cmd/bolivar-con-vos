@@ -639,4 +639,10 @@ todo una entrada con el número, la fecha y el porqué.
    y sin número nuevo la primera visita la serviría vieja y la puerta se
    vería sin estilo. La pantalla, su hoja (`css/pantallas/verano.css`) y
    las placas (`imagenes/verano/`) no van a la lista: las baja quien entre. */
+/* v113 (22/12/2026) Tres fechas de las cursadas de verano corregidas
+   (Sociología 23/2, Investigación Social II 1/3 y Trabajo Social IV
+   25/2). Cambian `verano/index.html` y las placas 5, 6 y 7
+   (`imagenes/verano/`). Las placas no son del armazón, pero las guarda
+   la regla del final, que sirve lo guardado primero: sin número nuevo,
+   quien ya abrió la pantalla vería las placas viejas una visita más. */
 ```
