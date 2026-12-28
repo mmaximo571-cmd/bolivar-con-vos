@@ -147,6 +147,12 @@ function apertura(){
   const mapa    = document.getElementById('capa-mapa');
   const simon   = document.getElementById('capa-simon');
   const bolivar = document.getElementById('capa-bolivar');
+  /* Con el HTML a medias (se vio en `sucesos`) se entra sin animar. */
+  if (!mapa || !simon || !bolivar){
+    capaApertura.remove();
+    seguirDespuesDeLaApertura();
+    return;
+  }
   const capas = {
     mapa, simon, bolivar,
     cortinaMapa:    mapa.querySelector('.cortina'),
