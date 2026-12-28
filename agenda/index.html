@@ -757,31 +757,81 @@
     })();
   }
 
-  /* ---------- Bajarse todo el cronograma de una ----------
+  /* ---------- Las fechas en el calendario propio ----------
 
      Va abajo del calendario y no al final de la lista: al final no lo
      encuentra nadie, porque los meses vienen plegados y la pantalla
      termina cuatro dedos más abajo del calendario.
 
-     Se bajan SOLO las que todavía vienen. Meterle a alguien en el
-     teléfono las cuarenta y seis fechas del año, incluidas las de
-     marzo, es ensuciarle el calendario, no ayudarlo. Y va en botón de
-     contorno, no amarillo: el amarillo de esta pantalla ya es el día
-     que se toca en la grilla. */
+     Lo principal es SUSCRIBIRSE (`api/calendario.js`): se hace una vez
+     y lo que el equipo cargue o cambie llega solo. Bajar el archivo
+     queda como segunda opción, porque es una foto del día en que se
+     bajó, y ahí van SOLO las que todavía vienen.
+
+     Hay más de un camino porque no hay uno que sirva en todos lados:
+     `webcal:` lo entiende el iPhone, Google pide su propio enlace, y
+     adentro de Instagram o en un Android que no lo toma queda copiar
+     la dirección. Va en botón de contorno, no amarillo: el amarillo de
+     esta pantalla ya es el día que se toca en la grilla. */
+  let suscribirAbierto = false;
+
+  function direccionDelCalendario(){
+    const c = typeof carreraElegidaApp === 'function' ? carreraElegidaApp() : null;
+    /* La de verdad y no `location`: una suscripción hecha desde una
+       vista previa quedaría atada a una dirección que se borra. */
+    return 'labolivarconvos.ar/api/calendario' + (c ? '?carrera=' + c.id : '');
+  }
+
   function pintarBajarTodo(){
     const vienen = publicaciones.filter(p => todaviaViene(p) && !p.suspendido);
-    if (!vienen.length){ cajaBajar.innerHTML = ''; return; }
+    const sinEsquema = direccionDelCalendario();
+    const google = 'https://calendar.google.com/calendar/r?cid=' +
+      encodeURIComponent('webcal://' + sinEsquema);
 
     cajaBajar.innerHTML = `
-      <button type="button" class="boton borde ancho" id="btn-bajar-todo">
-        Bajar las ${vienen.length} fechas que vienen
+      <button type="button" class="boton borde ancho" style="margin-bottom:22px" id="btn-suscribir"
+              aria-expanded="${suscribirAbierto}" aria-controls="suscribir">
+        Tener las fechas en mi calendario
       </button>
-      <p class="letra-chica" style="margin:8px 0 22px;text-align:center">
-        Un archivo que abre tu calendario y las anota todas, cada una con
-        aviso dos días antes.
-      </p>`;
+      <div class="agendarlo" style="margin-bottom:22px" id="suscribir"${suscribirAbierto ? '' : ' hidden'}>
+        <p class="letra-chica" style="margin:0 0 12px">Te suscribís una vez y las mesas y fechas aparecen en el
+          calendario de tu celular. Si se carga o se mueve una, se actualiza solo
+          (puede tardar hasta un día).</p>
+        <div class="botones-agenda">
+          <a class="boton" href="webcal://${esc(sinEsquema)}">iPhone o Mac</a>
+          <a class="boton borde" href="${esc(google)}" target="_blank" rel="noopener">Google Calendar ↗</a>
+        </div>
+        <button type="button" class="boton borde ancho" id="btn-copiar-calendario">Copiar el enlace</button>
+        <p class="letra-chica" role="status" id="copiado" style="margin:8px 0"></p>
+        <p class="letra-chica">En Android, si Google no lo suma: copiá el enlace y, desde una
+          computadora, pegalo en Google Calendar, en «Otros calendarios», «Desde una URL».
+          Para que te suene el celular, prendé además los
+          <a href="../mi/#caja-avisos">avisos de la app</a>.</p>
+        ${vienen.length ? `<button type="button" class="boton texto ancho" id="btn-bajar-todo">
+          Solo bajar las ${vienen.length} que vienen, sin actualizarse
+        </button>` : ''}
+      </div>`;
 
-    document.getElementById('btn-bajar-todo').addEventListener('click',
+    const boton = document.getElementById('btn-suscribir');
+    boton.addEventListener('click', () => {
+      suscribirAbierto = !suscribirAbierto;
+      boton.setAttribute('aria-expanded', suscribirAbierto);
+      document.getElementById('suscribir').hidden = !suscribirAbierto;
+    });
+
+    document.getElementById('btn-copiar-calendario').addEventListener('click', async () => {
+      const enlace = 'https://' + sinEsquema;
+      const aviso = document.getElementById('copiado');
+      try {
+        await navigator.clipboard.writeText(enlace);
+        aviso.textContent = 'Enlace copiado.';
+      } catch(e){
+        aviso.textContent = 'No se pudo copiar solo. El enlace es ' + enlace;
+      }
+    });
+
+    const bajar = document.getElementById('btn-bajar-todo');
+    if (bajar) bajar.addEventListener('click',
       () => bajarICS(vienen, 'Fechas de la FTS UNLP'));
   }
 

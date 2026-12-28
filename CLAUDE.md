@@ -112,6 +112,11 @@ espacios, glosario, quienes, fichas), va al final de
   En las dos carpetas los nombres de arriba de todo son globales: no
   repetir uno de `app.js` (la prueba lo marca). No van al armazón:
   `sw.js` las pide primero a la red, como a las pantallas.
+- `api/calendario.js` — el calendario al que se suscribe el teléfono
+  (`/api/calendario`, `?carrera=` opcional). Lo único que corre en el
+  servidor de Vercel; lee `publicaciones` y `congreso_mesas` con la
+  clave pública. Si la base falla responde 503, nunca un calendario
+  vacío. La prueba es `npm run calendario`.
 - `lib/mudanza.js` — la mudanza desde la dirección vieja de Vercel.
   Carga **antes** de `app.js` y no depende de nada.
 - `lib/desfase.js` — ataja el error de la primera carga después de
