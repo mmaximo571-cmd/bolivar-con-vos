@@ -8,7 +8,7 @@
 
    Sin `?m=` es la lista de materias, para elegir.
 
-   DEJADO LUGAR: los consejos de quien ya la cursó van en `#mat-consejos`.
+   Los consejos de quien ya la cursó los dibuja `consejos.js`.
    ============================================================ */
 (async function paginaDeMateria(){
   document.getElementById('cabecera').innerHTML = htmlCabecera();
@@ -203,6 +203,8 @@
       partes.push(bloque('PARA ESTUDIAR', `<div class="lista">${estudiar.join('')}</div>`));
     else faltan.push('fichas y apuntes');
 
+    partes.push('<div id="mat-consejos"></div>');
+
     partes.push(bloque('FECHAS', `
       ${(d.fechas || []).length ? `<div class="lista">${d.fechas.map(p => tarjeta(
         '../agenda/?id=' + p.id, p.suspendido ? 'Suspendido' : 'Fecha', p.titulo,
@@ -220,10 +222,10 @@
       <p class="bajada">${esc(NOMBRE_CARRERA[carrera])}${m.profesorado ? ' (Profesorado)' : ''} ·
         <a href="./?c=${esc(carrera)}">todas las materias</a></p>
       ${partes.join('')}
-      <div id="mat-consejos" hidden></div>
       ${faltan.length ? `<p class="letra-chica mat-falta">Todavía no tenemos ${esc(enFrase(faltan))} de
         esta materia. Si lo tenés, pasanoslo por
         <a href="https://www.instagram.com/SimonBolivarfts" target="_blank" rel="noopener">Instagram</a>.</p>` : ''}`;
+    document.getElementById('mat-consejos').replaceWith(consejosDeMateria(carrera, m.cod));
   }
 
   function enFrase(cosas){
