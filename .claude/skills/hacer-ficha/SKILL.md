@@ -171,7 +171,7 @@ las que siguen; las de Trabajo Social debajo de `id="fichas-ts"`). Copiá
 la forma de la tarjeta de al lado:
 
 ```html
-<a class="tarjeta" href="<id>/">
+<a class="tarjeta" href="<id>/" data-materias="fono:814">
   <span class="material-tipo guia">Ficha</span>
   <h3>Título en minúscula normal</h3>
   <p>El SUBTÍTULO, con los « · ».</p>
@@ -179,6 +179,10 @@ la forma de la tarjeta de al lado:
   <span class="material-ir">Abrir la ficha →</span>
 </a>
 ```
+
+`data-materias` dice de qué materia es (`carrera:código` de
+`carrera/plan*.js`, varias separadas por coma): es lo que la hace salir
+en la página de esa materia (`materia/`).
 
 Con eso ya aparece en el buscador de Estudiemos, que lee estas tarjetas
 (`traerCatalogo()` en `portada.js`), y cuenta para «Abrió una ficha».

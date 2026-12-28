@@ -1,0 +1,14 @@
+/* La página de una materia (`materia/`). Todas las clases empiezan
+   con `mat-`; las tarjetas, chips y módulos son los de la base. */
+.mat-bloque + .mat-bloque{margin-top:26px}
+.mat-pila{display:flex;flex-direction:column;gap:10px}
+.mat-pila > *{margin:0}
+.mat-clase strong{display:block}
+.mat-clase span{display:block;color:var(--texto-suave);font-size:var(--letra-nota)}
+.mat-unidad{border-top:1px solid var(--linea);padding:10px 0}
+.mat-unidad summary{cursor:pointer;font-weight:700;min-height:28px}
+.mat-unidad ul{margin:10px 0 0;padding-left:19px;font-size:var(--letra-nota);line-height:1.5}
+.mat-unidad li{margin-bottom:6px;overflow-wrap:anywhere}
+.mat-falta{margin-top:26px}
+.mat-fila{display:block;margin-bottom:8px}
+.mat-fila h3{margin:0;font-size:var(--letra-base)}

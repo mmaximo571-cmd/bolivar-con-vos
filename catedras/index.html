@@ -88,6 +88,7 @@
 <script src="../lib/mudanza.js"></script>
 <script src="../lib/desfase.js"></script>
 <script src="../app.js"></script>
+<script src="../lib/materias.js"></script>
 <script src="../fondo-red.js"></script>
 <script>
 (async function catedras(){
@@ -265,7 +266,7 @@
       <div class="titulo-seccion">${esc(g.rotulo)}</div>
       ${g.filas.map(c => `
         <div class="tarjeta" style="margin-bottom:10px">
-          <h3 style="margin:0 0 2px">${esc(c.materia)}</h3>
+          <h3 style="margin:0 0 2px"><a href="${esc(urlMateria('../', c.carrera, c.materia_cod))}">${esc(c.materia)}</a></h3>
           <p class="letra-chica" style="margin:0 0 8px">
             ${esc(c.materia_cod)}${busca && c.anio ? ' · ' + c.anio + '° año' : ''}
           </p>

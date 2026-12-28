@@ -437,6 +437,14 @@
         href: new URL('videos/#v=' + encodeURIComponent(v.id), location.href).pathname + '#v=' + encodeURIComponent(v.id),
         texto: norma(v.titulo + ' ' + v.materia) }));
       try {
+        (await cargarPlanes('../')).forEach(m => {
+          const d = new URL(urlMateria('../', m.carrera, m.cod), location.href);
+          const grupo = NOMBRE_CARRERA[m.carrera];
+          items.push({ tipo:'Materia', nombre:m.nombre, mas:grupo,
+            href: d.pathname + d.search, texto: norma(m.nombre + ' ' + m.cod + ' ' + grupo) });
+        });
+      } catch(err){ /* sin los planes se busca en el resto */ }
+      try {
         const base = new URL('fichas/', location.href);
         const html = await (await fetch(base.href)).text();
         const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -477,7 +485,9 @@
     const items = await traerCatalogo();
     if (mio !== turno) return;
     const palabras = q.split(/\s+/).filter(Boolean);
-    const hallados = items.filter(it => palabras.every(p => it.texto.indexOf(p) >= 0)).slice(0, 12);
+    /* Las materias al final: antes está lo que se abre para estudiar. */
+    const hallados = items.filter(it => palabras.every(p => it.texto.indexOf(p) >= 0))
+      .sort((a, b) => (a.tipo === 'Materia') - (b.tipo === 'Materia')).slice(0, 12);
     res.hidden = false;
     res.innerHTML = `<div class="est-rotulo"><h2>En Estudiemos</h2><span>${hallados.length ? hallados.length + (hallados.length === 1 ? ' resultado' : ' resultados') : 'Nada'}</span></div>` +
       (hallados.length ? hallados.map(it => `
