@@ -126,6 +126,11 @@ espacios, glosario, quienes, fichas), va al final de
   suma las opciones (filtros, semana, la lista).
 - `lib/tarjeta-avisos.js` — `pintarAvisos()`. Después de `app.js`, solo
   en `mi/`.
+- `lib/horarios.js` — de dónde salen los horarios (28/12/2026):
+  `traerHorarios(db, raiz)` lee la tabla `horarios`, que carga el equipo
+  en el panel (sección «Materias»), y si está vacía usa
+  `donde-curso/horarios.csv`. Después de `config.js`; lo cargan Dónde
+  curso y el panel. No va al armazón.
 - `lib/voy.js` — «Voy» y «Me anoto» (30/9/2026): la marca al azar del
   teléfono, qué marcó, marcar y desmarcar, el número para el grupo y
   compartir por WhatsApp. Después de `app.js`, en `agenda/` y en el
