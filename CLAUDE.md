@@ -41,7 +41,8 @@ pisar el grafo (no usar `--force` en ese caso, borraría las tablas).
 ## Dónde está cada cosa
 
 Los estilos y `app.js` están partidos a propósito (27/9/2026), para no
-tener que abrir 5000 líneas cuando el cambio es de veinte.
+tener que abrir 5000 líneas cuando el cambio es de veinte. Por lo mismo
+se partieron el inicio y el panel (28/12/2026).
 
 ### Estilos
 
@@ -98,6 +99,19 @@ espacios, glosario, quienes, fichas), va al final de
   bandeja de Hoy, Esta semana, Cambios y Nuevo), la alerta de la mesa,
   los errores, lo guardado entre visitas, el service worker y los
   avisos.
+- `inicio/*.js` — el guion de `index.html`, por zona: `estado` (los
+  datos que comparten), `portada`, `apertura`, `hoy`, `cursada`,
+  `ingreso`, `recomendados`, `carrusel-calendario`, `accesos`,
+  `novedades`, `instagram`, `buscador` y `arranque`, que va último y
+  llama a lo demás en orden.
+- `panel/js/*.js` — el guion del panel, **un archivo por sección**
+  (`tramites`, `agenda`, `programas`, `congreso`…), más `estado`,
+  `secciones` (el índice: para sumar una sección se toca ahí y en
+  `dibujar()`), `utilidades` y `arranque` (la puerta y el cambio de
+  sección, va último).
+  En las dos carpetas los nombres de arriba de todo son globales: no
+  repetir uno de `app.js` (la prueba lo marca). No van al armazón:
+  `sw.js` las pide primero a la red, como a las pantallas.
 - `lib/mudanza.js` — la mudanza desde la dirección vieja de Vercel.
   Carga **antes** de `app.js` y no depende de nada.
 - `lib/desfase.js` — ataja el error de la primera carga después de
@@ -179,6 +193,16 @@ regla del final de `sw.js`.
 armazón exista de verdad. Conviene correrlo después de tocar la lista.
 Los 79 «ROTA» que informa son plantillas `${...}` y el script de
 estadísticas de Vercel: ruido conocido, no hace falta arreglarlo.
+
+## Las pruebas
+
+`pruebas/` corre sola en cada pull request y en cada subida a `main`
+(`.github/workflows/pruebas.yml`). A mano: `cd pruebas`, `npm ci`,
+`npx playwright install chromium` (la primera vez) y `npm run todo`.
+`estatico` revisa que el JavaScript se lea, que exista todo lo que se
+nombra y que no haya nombres repetidos entre guiones; `pantallas` abre
+cada pantalla y cada sección del panel con una base de mentira, sin
+tocar Supabase.
 
 ## Cómo comprobar un cambio de estilos sin mirar a ojo
 

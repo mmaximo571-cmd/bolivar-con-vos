@@ -21,7 +21,7 @@
    lista, porque acá abajo se sirve lo guardado antes que la red.
    Por qué subió cada número (v4 en adelante): `docs/HISTORIAL-SW.md`.
    Al subirlo, anotar ahí el número, la fecha y el porqué. */
-const VERSION = 'bolivar-v117';
+const VERSION = 'bolivar-v118';
 const ARMAZON = VERSION + '-armazon';
 const PAGINAS = VERSION + '-paginas';
 
@@ -282,7 +282,15 @@ self.addEventListener('fetch', evento => {
      esperando a la red. Cortar ahí dejaba arsenal.js sin correr y la
      pantalla en «Cargando el Arsenal…» para siempre. El 504 queda solo
      para cuando la red falla de verdad y no hay copia. */
-  if (pedido.mode !== 'navigate' && url.pathname.indexOf('/estudiemos/arsenal/') === 0){
+  /* LOS GUIONES DEL INICIO Y DEL PANEL (v118) van igual que el Arsenal.
+     Hasta la v117 estaban escritos adentro de la pantalla, así que
+     llegaban siempre de la red junto con ella. Partidos en archivos, si
+     salieran de lo guardado se podría juntar una pantalla nueva con
+     guiones viejos, y unos guiones viejos con otros nuevos. */
+  if (pedido.mode !== 'navigate' && (
+      url.pathname.indexOf('/estudiemos/arsenal/') === 0 ||
+      url.pathname.indexOf('/inicio/') === 0 ||
+      url.pathname.indexOf('/panel/js/') === 0)){
     evento.respondWith((async () => {
       const red = fetch(pedido).then(r => {
         if (r.ok){

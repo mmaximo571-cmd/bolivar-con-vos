@@ -1,0 +1,28 @@
+# Las pruebas de pruebas/, en cada pull request y en cada publicación
+# (cada subida a main es una publicación en Vercel).
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pruebas
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run estatico
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pantallas

@@ -668,4 +668,9 @@ todo una entrada con el número, la fecha y el porqué.
    cuando el service worker nuevo toma el control. `app.js` cambia solo
    en un comentario, y `sw.js` en otro. Iba a ser v111: el número quedó
    sin usar porque v112 a v116 se publicaron antes. */
+/* v118 (28/12/2026) El inicio y el panel partidos en archivos:
+   `inicio/*.js` y `panel/js/*.js`, que antes estaban escritos adentro
+   de cada pantalla. No van al armazón, pero `sw.js` cambia: esas dos
+   carpetas van primero por la red (como el Arsenal), así la pantalla y
+   sus guiones llegan siempre de la misma publicación. */
 ```
