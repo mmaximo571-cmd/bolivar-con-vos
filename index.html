@@ -1515,6 +1515,14 @@ addEventListener('pageshow', function(ev){
     const enElGrupo = !!leerDelTelefono('bolivar-ingreso-grupo', {}).anotada;
     const subir = papelesListos(['dni', 'foto', 'secundario', 'mail']);
     const vistos = leerDelTelefono('bolivar-recorridos-vistos', []);
+    /* La facultad siguió anotando hasta el 5/2/2027 (nota del 16/12/2026).
+       La etapa de anotarse ya pasó para la mayoría: a quien le falta se
+       le dice acá, en la etapa de hoy, mientras esté a tiempo. */
+    const aTiempo = hoyISO() <= '2027-02-05' ? [
+      { id:'a-tiempo', aMano:true, url:'ingreso/#tramite',
+        titulo:'¿Todavía no te anotaste? Estás a tiempo',
+        texto:'El formulario sigue abierto hasta el 5 de febrero. Los papeles se llevan del 1 al 5 de febrero.' }
+    ] : [];
     return [
       { id:'anotarte', hasta:'2026-12-11', cuando:'Hasta el 11 de diciembre',
         nombre:'Anotarte en la facu',
@@ -1542,6 +1550,7 @@ addEventListener('pageshow', function(ev){
         cuenta: d => d <= 1 ? 'El 16 de febrero arranca el curso introductorio.'
                    : `Faltan ${d} días para febrero.`,
         pasos: [
+          ...aTiempo,
           { id:'avisos', hecho: tieneAvisosAlCelular(), url:'primeros-pasos/#avisos',
             titulo:'Prendé los avisos',
             texto:'Te llega al celular lo importante, como un cambio de fecha del curso introductorio.' },
@@ -1567,6 +1576,7 @@ addEventListener('pageshow', function(ev){
                    : d === 1 ? 'Mañana termina el curso.'
                    : 'Hoy termina el curso.',
         pasos: [
+          ...aTiempo,
           { id:'curso', aMano:true, url:'ingreso/#tramite',
             titulo:'Anotá los días y horarios del curso',
             texto:'Es obligatorio: del 16 de febrero al 5 de marzo. Los horarios de tu carrera están en Ingreso.' },
