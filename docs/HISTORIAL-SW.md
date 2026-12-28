@@ -645,4 +645,10 @@ todo una entrada con el número, la fecha y el porqué.
    (`imagenes/verano/`). Las placas no son del armazón, pero las guarda
    la regla del final, que sirve lo guardado primero: sin número nuevo,
    quien ya abrió la pantalla vería las placas viejas una visita más. */
+/* v114 (27/12/2026) La portada nueva: logo, frase y botones, y la
+   explicación abajo. Cambia `css/pantallas/inicio.css`, que no es del
+   armazón pero queda guardada por la regla del final: sin número nuevo,
+   el `index.html` de hoy se vería con la hoja de ayer, o sea la portada
+   sin estilo. El logo grande (`imagenes/marca-roja-grande.webp`) no va a
+   la lista: lo baja quien entra al inicio. */
 ```

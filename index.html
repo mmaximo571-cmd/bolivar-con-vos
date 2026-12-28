@@ -133,65 +133,69 @@ setTimeout(function(){
 }, 5000);
 </script>
 
-<!-- ============ 2. PORTADA (se ve siempre) ============
-     Toma la identidad de «¿Quiénes somos?»: banda de color pleno, ceja
-     arriba, y el titular gigante con una palabra en otro color. Las
-     clases .ceja-lectura, .grito y .bajada-lectura son LAS MISMAS de
-     esa pantalla, no una copia: si allá se toca la tipografía, acá
-     cambia sola.
+<!-- ============ 2. PORTADA (una vez por día) ============
+     LOGO, UNA FRASE Y LOS BOTONES. NADA MÁS (27/12/2026).
 
-     Los circulitos celestes que había antes alrededor del logo se
-     fueron: en las placas del Instagram el celeste no aparece nunca,
-     el par es amarillo y negro con el rojo como acento chico. -->
-<!-- EL MOVIMIENTO DE LA BIENVENIDA (13/9). El grito entra de a un
-     renglón desde su máscara, después la bajada y los botones, y el logo
-     se asienta al final. Es CSS puro: arranca cuando se saca el `hidden`,
-     no antes, así que no se gasta detrás de la animación de apertura. -->
+     Hasta acá la portada explicaba la app en un párrafo de seis
+     renglones arriba de los botones. Se leía como un folleto, y quien
+     abre una app no viene a leer. Lo que explica no se tiró: está
+     abajo, en «Qué es esto», para quien no la conoce y quiera saber.
+     Si hay que sumar algo acá arriba, primero hay que sacar algo.
+
+     EL LOGO ES EL MISMO DE LA APERTURA Y NO SE VA: se corre desde el
+     centro hasta su lugar, y ahí suben la frase y los botones. La
+     distancia la mide acomodarLogo(), en el guion; sin eso, está
+     quieto en su sitio y la portada anda igual.
+
+     Sin fondo de puntos y con el mismo amarillo de la apertura, para
+     que entre una cosa y la otra no se note el corte. -->
 <section class="bienvenida mov" id="bienvenida" hidden>
-  <div class="bienvenida-adentro">
+  <div class="bienvenida-tapa">
     <div class="arriba">
-
-      <img class="dibujo" src="imagenes/marca-roja.webp" data-entra="final"
-           alt="Agrupación Simón Bolívar" width="168" height="139">
-
-      <p class="ceja-lectura" data-entra>Agrupación Simón Bolívar · Conducción del CEFTS</p>
+      <img class="dibujo" id="bienvenida-logo" src="imagenes/marca-roja-grande.webp"
+           alt="Agrupación Simón Bolívar" width="812" height="672">
 
       <!-- El titular no se inventó para la portada: sale de un bloque de
-           «¿Quiénes somos?». Es de la casa. Los tres saltos de línea son a
-           mano y no accidentales: así se lee como un afiche y no como un
-           párrafo que quedó grande. -->
-      <h1 class="grito"><span class="mov-renglon"><span>La salida</span></span><span
-          class="mov-renglon"><span>siempre es</span></span><span
-          class="mov-renglon"><span><em>colectiva</em></span></span></h1>
-
-      <!-- SIGUE ABRIENDO EN QUIÉNES SOMOS, PERO YA NO TERMINA AHÍ.
-
-           Antes era solo identidad, con el argumento de que el catálogo de
-           funciones ya estaba adentro. El problema es que esto se lee
-           JUSTO ARRIBA de los tres botones, y no decía para qué es
-           ninguno: quien caía por Instagram tenía que entrar para
-           enterarse de qué había. Ahora cada oración es un botón —entrar,
-           y armar la cuenta—, en el mismo orden en que están abajo.
-
-           OJO CON LO QUE SE PROMETE. La cuenta NO da acceso a nada: la
-           app funciona entera sin cuenta y `mi/` lo dice dos veces, con
-           una nota comprobada contra las políticas de la base. Lo único
-           que agrega es que lo tuyo esté en cualquier teléfono, y eso es
-           lo único que puede decir esta oración. Si algún día la cuenta
-           empieza a hacer falta para algo, se cambian los dos textos
-           juntos o quedan diciendo cosas distintas. -->
-      <p class="bajada-lectura" data-entra="2">
-        Somos estudiantes de esta facultad, como vos. Entrá y conectate con
-        la FTS: el organizador de tu carrera, los materiales para estudiar
-        y las fechas que no te podés perder. Armá tu cuenta y lo tuyo te
-        sigue a cualquier teléfono.
-      </p>
+           «¿Quiénes somos?». Es de la casa. -->
+      <h1 class="bienvenida-frase"><span class="mov-renglon"><span>La salida siempre</span></span>
+        <span class="mov-renglon"><span>es <em>colectiva</em></span></span></h1>
     </div>
 
-    <div class="abajo" data-entra="3">
+    <div class="abajo" data-entra="2">
       <button class="boton oscuro ancho" id="btn-entrar">Entrar</button>
-      <a class="boton borde ancho" id="btn-crear" href="mi/?crear">Crear mi cuenta</a>
-      <a class="sin-cuenta" id="btn-cuenta" href="mi/">Ya tengo cuenta</a>
+      <div class="bienvenida-cuenta">
+        <a class="boton borde" id="btn-crear" href="mi/?crear">Crear cuenta</a>
+        <a class="boton borde" id="btn-cuenta" href="mi/">Ya tengo cuenta</a>
+      </div>
+      <a class="bienvenida-mas" id="btn-que-es" href="#que-es">Qué es esto
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    </div>
+  </div>
+
+  <!-- LA EXPLICACIÓN, DESPUÉS. Para quien cae por Instagram y no sabe
+       qué hay adentro.
+
+       OJO CON LO QUE SE PROMETE. La cuenta NO da acceso a nada: la app
+       funciona entera sin cuenta y `mi/` lo dice dos veces, con una
+       nota comprobada contra las políticas de la base. Lo único que
+       agrega es que lo tuyo esté en cualquier teléfono, y eso es lo
+       único que puede decir este texto. Si algún día la cuenta empieza
+       a hacer falta para algo, se cambian los dos textos juntos o
+       quedan diciendo cosas distintas. -->
+  <div class="bienvenida-que" id="que-es" tabindex="-1">
+    <div class="bienvenida-que-adentro">
+      <h2>Somos estudiantes de esta facultad, como vos.</h2>
+      <ul>
+        <li><strong>Tu carrera</strong> Qué podés cursar y promocionar este año.</li>
+        <li><strong>Estudiar</strong> Los materiales, reunidos en un solo lugar.</li>
+        <li><strong>Las fechas</strong> Las que no te podés perder.</li>
+      </ul>
+      <p>Se usa entera sin cuenta. Si armás una, lo tuyo te sigue a
+        cualquier teléfono.</p>
+      <button class="boton ancho" id="btn-entrar-abajo">Entrar</button>
+      <p class="bienvenida-firma">Agrupación Simón Bolívar · Conducción del CEFTS</p>
     </div>
   </div>
 </section>
@@ -595,17 +599,52 @@ addEventListener('pageshow', function(ev){
     if (!document.querySelector('.secciones')) pintarNav('inicio');
   }
 
-  function mostrarBienvenida(){
+  /* DEL LOGO DE LA APERTURA AL DE LA PORTADA, SIN CORTE.
+
+     Los dos son el mismo dibujo. Se mide dónde quedó el de la portada y
+     se lo hace arrancar exactamente donde estaba el otro: centrado en la
+     pantalla y con su tamaño. El recorrido lo hace el CSS
+     (`.viene-de-apertura`), solo con transform.
+     805 es lo que mide la tinta en el lienzo de la apertura; 812, lo que
+     mide el recorte de marca-roja-grande.webp, que tiene unos píxeles de
+     aire. */
+  function acomodarLogo(){
+    const logo = document.getElementById('bienvenida-logo');
+    const r = logo.getBoundingClientRect();
+    if (!r.width) return;
+    const alto = innerHeight || document.documentElement.clientHeight;
+    logo.style.setProperty('--desde-y', (alto / 2 - (r.top + r.height / 2)) + 'px');
+    logo.style.setProperty('--desde-escala', 812 * escala() / r.width);
+    capaBienvenida.classList.add('viene-de-apertura');
+  }
+
+  function mostrarBienvenida(vieneDeApertura){
     capaBienvenida.hidden = false;
+    if (vieneDeApertura && !quieto()) acomodarLogo();
 
     /* El día se marca al ENTRAR, no al mostrarse. Quien abre y se va sin
        tocar nada no la vio: la próxima le tiene que aparecer igual. */
     const marcarElDia = () =>
       guardar(localStorage, LLAVE_BIENVENIDA, diaDeEstudio());
 
-    document.getElementById('btn-entrar').addEventListener('click', function(){
-      marcarElDia();
-      mostrarApp();
+    /* Son dos: el de arriba y el del final de la explicación. Quien
+       entra desde abajo venía deslizando, y sin volver al principio la
+       app se le abriría por la mitad. */
+    ['btn-entrar', 'btn-entrar-abajo'].forEach(id =>
+      document.getElementById(id).addEventListener('click', function(){
+        marcarElDia();
+        mostrarApp();
+        scrollTo(0, 0);
+      }));
+
+    /* El enlace anda solo; esto le saca el salto en seco y evita que
+       quede un «#que-es» en la dirección, que haría que el primer
+       «atrás» no haga nada. */
+    document.getElementById('btn-que-es').addEventListener('click', function(ev){
+      ev.preventDefault();
+      const que = document.getElementById('que-es');
+      que.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' });
+      que.focus({ preventScroll:true });
     });
 
     /* Los dos caminos a la cuenta se van de la portada solos, pero
@@ -643,10 +682,20 @@ addEventListener('pageshow', function(ev){
 
      Con ?directo en la dirección se saltea, para poder probar el resto
      de la portada sin pasar por acá en cada recarga. */
-  function seguirDespuesDeLaApertura(){
-    if (/[?&]directo\b/.test(location.search)) mostrarApp();
-    else if (guardado(localStorage, LLAVE_BIENVENIDA) === diaDeEstudio()) mostrarApp();
-    else mostrarBienvenida();
+  const tocaPortada = !/[?&]directo\b/.test(location.search) &&
+    guardado(localStorage, LLAVE_BIENVENIDA) !== diaDeEstudio();
+
+  /* La letra de la frase se pide YA, mientras corre la apertura. El
+     navegador no baja una fuente hasta que algo visible la usa, y la
+     portada está escondida: llegaba tarde, la frase cambiaba de alto a
+     la vista y el logo pegaba un salto. */
+  if (tocaPortada){
+    try { document.fonts.load('900 40px Archivo').catch(() => {}); } catch(e){}
+  }
+
+  function seguirDespuesDeLaApertura(vieneDeApertura){
+    if (tocaPortada) mostrarBienvenida(vieneDeApertura);
+    else mostrarApp();
   }
 
   /* ============================================================
@@ -755,7 +804,10 @@ addEventListener('pageshow', function(ev){
     /* El logo se asienta y después respira */
     const asiento  = tramo(1.035, 1, CUE.tinta, CUE.palabras + 1.2, suaveFinal)(T);
     const respiro  = 1 + 0.005 * Math.sin((T - CUE.respiro) * 1.15);
-    const salida   = tramo(0, 1, CUE.salida + 0.1, CUE.salida + 0.85, suaveCuad)(T);
+    /* Si después viene la portada el logo no se desvanece: es el mismo
+       que ella hace correr hasta su lugar (ver acomodarLogo). */
+    const salida   = tocaPortada ? 0 :
+      tramo(0, 1, CUE.salida + 0.1, CUE.salida + 0.85, suaveCuad)(T);
 
     escena.style.transform = `scale(${escalaActual() * asiento * respiro * (1 + 0.05 * salida)})`;
     escena.style.opacity   = 1 - salida;
@@ -805,6 +857,13 @@ addEventListener('pageshow', function(ev){
     function cerrar(){
       if (terminada) return;
       terminada = true;
+      /* A la portada se pasa en seco: mismo fondo y mismo logo en el
+         mismo lugar. Un fundido mostraría los dos logos encimados. */
+      if (tocaPortada){
+        capaApertura.remove();
+        seguirDespuesDeLaApertura(true);
+        return;
+      }
       capaApertura.classList.add('yendose');
       /* Se espera el fin del fundido en vez de contar 380 ms a mano: la
          duración vive en el CSS y acá no hay que repetirla. El respaldo
