@@ -1539,12 +1539,12 @@ addEventListener('pageshow', function(ev){
         ] },
       { id:'verano', hasta:'2027-01-31', cuando:'Diciembre y enero',
         nombre:'El verano',
-        cuenta: d => d <= 1 ? 'En febrero arranca el curso introductorio.'
+        cuenta: d => d <= 1 ? 'El 16 de febrero arranca el curso introductorio.'
                    : `Faltan ${d} días para febrero.`,
         pasos: [
           { id:'avisos', hecho: tieneAvisosAlCelular(), url:'primeros-pasos/#avisos',
             titulo:'Prendé los avisos',
-            texto:'Te llega al celular cuando se publiquen las fechas del curso introductorio.' },
+            texto:'Te llega al celular lo importante, como un cambio de fecha del curso introductorio.' },
           { id:'instalar', hecho: yaEstaInstalada(), url:'primeros-pasos/#instalar',
             titulo:'Instalá la app en el celular',
             texto:'Queda como cualquier otra app y se abre aunque no tengas señal.' },
@@ -1555,14 +1555,21 @@ addEventListener('pageshow', function(ev){
             titulo:'Guardá el plan de estudios',
             texto:'Te llega por mail cuando confirman tu inscripción: ahí están todas tus materias.' }
         ] },
-      { id:'febrero', hasta:'2027-02-28', cuando:'Febrero',
+      /* El curso va del 16/2 al 5/3 (nota de la FTS del 22/12/2026): la
+         etapa dura hasta que termina, y `d` son los días para ese final.
+         El primer día es d === 17. */
+      { id:'febrero', hasta:'2027-03-05', cuando:'Del 16 de febrero al 5 de marzo',
         nombre:'El curso introductorio',
-        cuenta: d => d <= 1 ? 'En marzo empiezan las clases.'
-                   : `Faltan ${d} días para marzo.`,
+        cuenta: d => d > 18 ? `Faltan ${d - 17} días para que empiece el curso.`
+                   : d === 18 ? 'Mañana empieza el curso.'
+                   : d === 17 ? 'Hoy empieza el curso.'
+                   : d > 1 ? `Faltan ${d} días para que termine el curso.`
+                   : d === 1 ? 'Mañana termina el curso.'
+                   : 'Hoy termina el curso.',
         pasos: [
-          { id:'curso', aMano:true, url:'agenda/',
-            titulo:'Anotá las fechas del curso',
-            texto:'Es obligatorio. Las cargamos en Fechas apenas la facultad las publique.' },
+          { id:'curso', aMano:true, url:'ingreso/#tramite',
+            titulo:'Anotá los días y horarios del curso',
+            texto:'Es obligatorio: del 16 de febrero al 5 de marzo. Los horarios de tu carrera están en Ingreso.' },
           { id:'llegar', aMano:true, url:'llegar/',
             titulo:'Fijate cómo llegar a la facu',
             texto:'Qué micro tomar desde la estación, la terminal o el centro.' },
