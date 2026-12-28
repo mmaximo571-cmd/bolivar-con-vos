@@ -6,3 +6,7 @@ CLAUDE.md
 # Lo que corre en Supabase, no en el sitio: la funcion que manda los
 # avisos al celular. No tiene nada que hacer en Vercel.
 supabase/
+
+# Las pruebas corren en GitHub; no son parte del sitio.
+pruebas/
+.github/

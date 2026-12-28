@@ -51,3 +51,6 @@ graphify-out/.graphify_labels.pending.json
 # La memoria intermedia de `graphify update`: se rearma sola en cada
 # corrida y cambia siempre, así que subirla solo ensucia los commits.
 graphify-out/.graphify_partition_cache.json
+
+# Lo que baja `npm` para las pruebas.
+pruebas/node_modules/

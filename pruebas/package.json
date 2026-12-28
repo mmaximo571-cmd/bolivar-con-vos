@@ -1,0 +1,14 @@
+{
+  "name": "pruebas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "estatico": "node estatico.mjs",
+    "pantallas": "node pantallas.mjs",
+    "todo": "node estatico.mjs && node pantallas.mjs"
+  },
+  "dependencies": {
+    "acorn": "8.19.2",
+    "playwright": "1.63.0"
+  }
+}
