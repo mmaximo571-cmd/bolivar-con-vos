@@ -1,17 +1,17 @@
 # Graph Report - bolivar-con-vos  (2026-12-28)
 
 ## Corpus Check
-- 181 files · ~440,687 words
+- 181 files · ~441,548 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .geojson 4, .bin 3)
 
 ## Summary
-- 1606 nodes · 2522 edges · 169 communities (112 shown, 57 thin omitted)
+- 1612 nodes · 2535 edges · 170 communities (113 shown, 57 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 117 edges (avg confidence: 0.84)
 - Token cost: 349,538 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d58ed487`
+- Built from commit: `7398049a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -132,7 +132,7 @@
 - leer.js
 - referencias.js
 - buscar (buscador de trámites, FAQ y cátedras)
-- pintarTema
+- Pantalla Quiénes somos
 - buscador.js
 - programas.js
 - estatico.mjs
@@ -165,10 +165,11 @@
 - vistaIngresantes
 - vistaAgenda
 - js/estado.js
+- vistaRegistro
 
 ## God Nodes (most connected - your core abstractions)
-1. `dibujar()` - 20 edges
-2. `pintarNav()` - 20 edges
+1. `pintarNav()` - 20 edges
+2. `dibujar()` - 20 edges
 3. `Pantalla Mi año (carrera)` - 19 edges
 4. `Pantalla Inicio` - 17 edges
 5. `abrir()` - 15 edges
@@ -187,8 +188,8 @@
   glosario/index.html → app.js
 - `Pantalla Info útil (trámites y FAQ)` --calls--> `pintarNav()`  [EXTRACTED]
   tramites/index.html → app.js
-- `Patrón memoria local + conPaciencia (lectura con caché)` --conceptually_related_to--> `conPaciencia()`  [INFERRED]
-  quienes/index.html → app.js
+- `Pantalla Anatomofisiología (guía de materia)` --calls--> `conPaciencia()`  [EXTRACTED]
+  anatomo/index.html → app.js
 
 ## Import Cycles
 - None detected.
@@ -202,15 +203,15 @@
 - **Pantallas que muestran publicaciones de la agenda** — tabla_publicaciones, index_proximodelaagenda, index_calendario_mes, agenda_index_traer, agenda_index_detalle_publicacion, carrera_index_vistanueva [INFERRED 0.85]
 - **El Panel edita el contenido que leen las pantallas públicas** — panel_index, tramites_index, quienes_index, consejo_index, anatomo_index, catedras_index, estudiemos_index [INFERRED 0.95]
 
-## Communities (169 total, 57 thin omitted)
+## Communities (170 total, 57 thin omitted)
 
 ### Community 0 - "La carrera se elige una vez (bolivar-carrera-v2)"
 Cohesion: 0.14
 Nodes (12): Versión 2.0 de AI Studio (React + Tailwind), La carrera se elige una vez (bolivar-carrera-v2), Congelamiento de código (16-17/9), El embudo del 21 (hitos y origen de Instagram), Lanzamiento 21 de septiembre (Día del Estudiante), anotar(): registro de visitas, búsquedas y errores, Riel deslizable de herramientas de Estudiemos, Vercel (bolivar-con-vos.vercel.app, publica con push a main) (+4 more)
 
 ### Community 1 - "Pantalla Mi año (carrera)"
-Cohesion: 0.16
-Nodes (13): Pantalla Agenda (Fechas y novedades), Pantalla Mi año (carrera), abrirDialogo (asistente de carga por pasos), elegirCarrera, Vista plan (Mi año), estilos.css, icono(), iconoDeCategoria() (+5 more)
+Cohesion: 0.21
+Nodes (11): Pantalla Agenda (Fechas y novedades), Pantalla Mi año (carrera), Vista plan (Mi año), estilos.css, icono(), iconoDeCategoria(), Pantalla Inicio, lib/supabase.js (cliente Supabase completo) (+3 more)
 
 ### Community 2 - "tabla-anotados.sql"
 Cohesion: 0.29
@@ -221,8 +222,8 @@ Cohesion: 0.14
 Nodes (16): anotarBusqueda(), errorEnCastellano(), explicarError(), mostrarError(), normalizar(), parametro(), Pantalla Cátedras, vistaCatedras (+8 more)
 
 ### Community 4 - "app.js"
-Cohesion: 0.07
-Nodes (25): avisarMostrandoGuardado(), avisarNoSePudoActualizar(), AVISOS_POR_DEFECTO, cajaDelAviso(), CARRERAS_APP, cuentaGuardada(), desdeCuando(), DIAS_BANDEJA (+17 more)
+Cohesion: 0.06
+Nodes (31): aplicarTema(), avisarMostrandoGuardado(), avisarNoSePudoActualizar(), AVISOS_POR_DEFECTO, cajaDelAviso(), CARRERAS_APP, cuentaGuardada(), desdeCuando() (+23 more)
 
 ### Community 5 - "avisanos.js"
 Cohesion: 0.21
@@ -265,8 +266,8 @@ Cohesion: 0.17
 Nodes (11): 1. Carga fácil de paros y grupos de estudio, 2. Anotarse a un grupo de estudio, 3. Calendario y avisos: que se revisen todos los días, 4. Época de parciales en Estudiemos, 5. Cartografía social del Gran La Plata, Cómo se anota, Descartadas, Las propuestas (+3 more)
 
 ### Community 15 - "pintarNav"
-Cohesion: 0.16
-Nodes (19): alarmaDeMesa(), esc(), escMulti(), hoyISO(), htmlEnlacesNav(), htmlPie(), idDeLaAlertaVisible(), marcarModoIngreso() (+11 more)
+Cohesion: 0.17
+Nodes (18): alarmaDeMesa(), esc(), escMulti(), hoyISO(), htmlEnlacesNav(), idDeLaAlertaVisible(), marcarModoIngreso(), marcarTitulos() (+10 more)
 
 ### Community 16 - "ficha.js"
 Cohesion: 0.38
@@ -290,7 +291,7 @@ Nodes (21): archivoICS(), bajarICS(), detalleDelEvento(), doblarRenglon(), escap
 
 ### Community 21 - "riesgo.js"
 Cohesion: 0.07
-Nodes (44): abrir(), aFila(), armarCapaBase(), armarMapa(), base(), bloquearDetras(), cambiarEstadoBase(), cargarBase() (+36 more)
+Nodes (45): apagar(), abrir(), aFila(), armarCapaBase(), armarMapa(), base(), bloquearDetras(), cambiarEstadoBase() (+37 more)
 
 ### Community 22 - "PROMPT-FONOTECA.md"
 Cohesion: 0.12
@@ -325,16 +326,16 @@ Cohesion: 0.67
 Nodes (3): vistaAvisanos (contactos y consultas), Tabla Supabase consultas, Tabla Supabase contactos
 
 ### Community 31 - "fondo-red.js"
-Cohesion: 0.19
-Nodes (14): apagar(), armarTodo(), arrancar(), bucle(), Capa(), deLienzo(), esDeNoche(), marcarMedicion() (+6 more)
+Cohesion: 0.20
+Nodes (13): armarTodo(), arrancar(), bucle(), Capa(), deLienzo(), esDeNoche(), marcarMedicion(), nuevoLienzo() (+5 more)
 
 ### Community 35 - "El Trayecto Optativo: qué tiene que decir la pantalla"
 Cohesion: 0.29
 Nodes (6): Cómo tiene que verse (lo que no se negocia), Dónde va a entrar, para que salga del tamaño correcto, El Trayecto Optativo: qué tiene que decir la pantalla, Las seis preguntas que la pantalla tiene que contestar, Lo que sabemos, y es poco, Por qué existe esta pantalla
 
 ### Community 38 - "Pantalla Estudiemos (landing de herramientas)"
-Cohesion: 0.11
-Nodes (20): Pantalla Anatomofisiología (guía de materia), bloqueModelo / sinFechas, conPaciencia(), guardarEnMemoria(), memoriaDe(), Pantalla Fichas de estudio, Pantalla Fonoteca (práctica de audiogramas), Pantalla Estudiemos (landing de herramientas) (+12 more)
+Cohesion: 0.20
+Nodes (11): Pantalla Anatomofisiología (guía de materia), bloqueModelo / sinFechas, Pantalla Fichas de estudio, Pantalla Fonoteca (práctica de audiogramas), Pantalla Estudiemos (landing de herramientas), llevarRiel / pintarFlechas (riel deslizable), Fonoteca oculta en Estudiemos (oculta:true, v71), vistaGuia (guía de materia Anatomo) (+3 more)
 
 ### Community 46 - "voy.js"
 Cohesion: 0.25
@@ -389,8 +390,8 @@ Cohesion: 0.60
 Nodes (3): claveDeEntrada(), entrarAlLlegar(), revisar()
 
 ### Community 67 - "localStorage bolivar-carrera-resumen"
-Cohesion: 0.50
-Nodes (4): localStorage bolivar-carrera-resumen, pintarProgreso, pintarTodo, pintarMiCursada
+Cohesion: 0.24
+Nodes (6): localStorage bolivar-carrera-resumen, abrirDialogo (asistente de carga por pasos), elegirCarrera, pintarProgreso, pintarTodo, pintarMiCursada
 
 ### Community 68 - "lib/feriazo.js"
 Cohesion: 0.09
@@ -501,8 +502,8 @@ Cohesion: 0.36
 Nodes (10): empezarRecorrido(), ir(), pintar(), teclas(), terminar(), ubicar(), __recorridoBuscar(), RECORRIDOS (+2 more)
 
 ### Community 122 - "anotar"
-Cohesion: 0.22
-Nodes (10): anotar(), anotarCarreraApp(), anotarError(), anotarHito(), avisarQueNoArranca(), contarVisita(), deDondeVino(), esPrueba() (+2 more)
+Cohesion: 0.20
+Nodes (12): anotar(), anotarCarreraApp(), anotarError(), anotarHito(), avisarQueNoArranca(), contarTelefono(), contarVisita(), deDondeVino() (+4 more)
 
 ### Community 124 - "Prompts para las sesiones hacia las elecciones (24/9 al 6/11)"
 Cohesion: 0.22
@@ -532,9 +533,9 @@ Nodes (8): campos(), esc(), leer(), linea(), maquinas(), noEsta(), pintar(), pre
 Cohesion: 0.67
 Nodes (3): buscar (buscador de trámites, FAQ y cátedras), pedirCatedras, Tabla Supabase tramites
 
-### Community 134 - "pintarTema"
-Cohesion: 0.67
-Nodes (3): aplicarTema(), pintarTema(), temaGuardado()
+### Community 134 - "Pantalla Quiénes somos"
+Cohesion: 0.24
+Nodes (9): conPaciencia(), guardarEnMemoria(), memoriaDe(), Pantalla Glosario universitario, subirFoto / achicarFoto (storage fotos), vistaQuienes (editor Quiénes somos), Pantalla Quiénes somos, Bucket Supabase fotos (+1 more)
 
 ### Community 135 - "buscador.js"
 Cohesion: 0.16
@@ -565,8 +566,8 @@ Cohesion: 0.29
 Nodes (10): apertura(), CUE, escala(), escalaActual(), pintarCuadro(), suaveAmbos(), suaveCuad(), suaveFinal() (+2 more)
 
 ### Community 142 - "dibujar"
-Cohesion: 0.21
-Nodes (8): abrirIndice(), acomodarIndice(), dibujar(), pintarCabeza(), vistaBuzon(), vistaRegistro(), vistaCartografias(), vistaRiesgo()
+Cohesion: 0.27
+Nodes (7): abrirIndice(), acomodarIndice(), dibujar(), pintarCabeza(), vistaBuzon(), vistaCartografias(), vistaRiesgo()
 
 ### Community 143 - "base-de-mentira.mjs"
 Cohesion: 0.26
@@ -652,16 +653,20 @@ Nodes (4): menosMovimiento(), pintarAvisanos(), esconderGlobo(), mostrarGlobo()
 Cohesion: 0.50
 Nodes (3): CARRERAS_INGRESO, filtroIngreso, vistaIngresantes()
 
+### Community 169 - "vistaRegistro"
+Cohesion: 0.83
+Nodes (3): resumenDeVotos(), telefonosPorSemana(), vistaRegistro()
+
 ## Knowledge Gaps
-- **54 isolated node(s):** `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)`, `Estudiemos: material de los grupos de estudio`, `Vista plan (Mi año)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 536 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **54 isolated node(s):** `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)`, `Estudiemos: material de los grupos de estudio`, `abrirDialogo (asistente de carga por pasos)` (+49 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 535 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `estado()` connect `portada.js` to `Component`, `cartografias.js`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `Pantalla Fonoteca (práctica de audiogramas)` connect `Pantalla Estudiemos (landing de herramientas)` to `pintarNav`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Are the 18 inferred relationships involving `dibujar()` (e.g. with `vistaAgenda()` and `vistaAvisanos()`) actually correct?**
   _`dibujar()` has 18 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)` to the rest of the system?**
@@ -669,7 +674,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `La carrera se elige una vez (bolivar-carrera-v2)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Why does `Fonoteca oculta en Estudiemos (oculta:true, v71)` connect `Pantalla Estudiemos (landing de herramientas)` to `portada.js`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `abrir()` (e.g. with `geometriaUsable()` and `estado()`) actually correct?**
   _`abrir()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Pantalla Info útil (trámites y FAQ)` be split into smaller, more focused modules?**

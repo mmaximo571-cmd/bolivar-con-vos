@@ -673,4 +673,8 @@ todo una entrada con el número, la fecha y el porqué.
    de cada pantalla. No van al armazón, pero `sw.js` cambia: esas dos
    carpetas van primero por la red (como el Arsenal), así la pantalla y
    sus guiones llegan siempre de la misma publicación. */
+/* v119 (28/12/2026) La medición: `app.js` cuenta teléfonos por semana,
+   pregunta «¿Te sirvió?» y deja de anotar errores ajenos, y
+   `11-navegacion.css` suma el estilo de la pregunta. Los dos están en
+   el armazón. */
 ```
