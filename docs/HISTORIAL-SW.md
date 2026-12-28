@@ -656,4 +656,7 @@ todo una entrada con el número, la fecha y el porqué.
    juntos `index.html` y `css/pantallas/inicio.css`, que se guarda por la
    regla del final: con la hoja de ayer, los botones de la pregunta
    saldrían sin acomodar. */
+/* v116 (27/12/2026) La cabecera en celulares de menos de 375 px: el
+   nombre de la app vuelve a entrar en dos renglones. Cambia
+   `estilos-rediseno.css`, que es del armazón. */
 ```
