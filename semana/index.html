@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi semana (boceto) · La Bolívar con vos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F9E830">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base/01-cimientos.css">
+<link rel="stylesheet" href="../css/base/03-controles.css">
+<link rel="stylesheet" href="../estilos-rediseno.css">
+<!-- BOCETO PARA PROBAR CON ESTUDIANTES, no una pantalla de la app.
+     No carga app.js a propósito: así las pruebas no cuentan como visitas.
+     No la enlaza nadie y no va al armazón de sw.js. -->
+<style>
+body{padding-bottom:40px}
+.s{max-width:460px;margin:0 auto;padding:0 16px}
+.s-aviso{font-size:var(--letra-chica);color:var(--texto-suave);margin:10px 0}
+.s-tapa{margin:14px 0}
+.s-tapa h1{font-family:var(--fuente-titulo);font-size:34px;line-height:1;margin:0;text-transform:uppercase}
+.s-tapa p{margin:6px 0 0;color:var(--texto-suave)}
+.s h2{font-family:var(--fuente-titulo);font-size:15px;text-transform:uppercase;margin:22px 0 8px}
+.s-caja{background:var(--superficie);border:1.5px solid var(--tinta-borde);border-radius:var(--radio);box-shadow:var(--sombra);padding:12px 14px;margin-bottom:10px}
+.s-caja.paro{border-color:var(--rojo,#c8102e);border-width:3px}
+.s-clase{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start}
+.s-hora{font-weight:700;text-align:center;line-height:1.2}
+.s-hora small{display:block;font-weight:400;color:var(--texto-suave)}
+.s-clase strong{display:block;line-height:1.25}
+.s-aula{font-family:var(--fuente-titulo);font-size:20px;display:block;margin-top:4px}
+.s-suave{color:var(--texto-suave);font-size:var(--letra-chica)}
+.s-fila{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.s .chips{display:flex;flex-wrap:wrap;gap:8px}
+.s-opcion{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.s-opcion[aria-pressed="true"]{background:var(--amarillo,#F9E830);color:#000}
+.s-opcion[aria-pressed="true"] .s-suave{color:#000}
+.s-boton{display:block;width:100%;margin-top:12px}
+.s-botones{display:flex;gap:6px;flex-shrink:0}
+.s-mas{min-width:44px;min-height:44px;padding:0 14px}
+.s-fija{position:sticky;bottom:0;background:var(--fondo,#fff);padding:10px 0}
+</style>
+</head>
+<body>
+<main class="s" id="s"></main>
+<script src="../config.js"></script>
+<script src="../lib/datos.js"></script>
+<script src="semana.js"></script>
+</body>
+</html>
