@@ -138,74 +138,98 @@
    pantalla queda 80px mas alta de lo que se ve y aparece scroll. */
 body.antes-de-entrar{padding-bottom:0}
 
-/* apertura y bienvenida a pantalla completa */
-/* Tiene que entrar de una en la pantalla del telefono: si los botones
-   quedan abajo del pliegue, la bienvenida no sirve para nada. Por eso
-   el dibujo se mide en vh y encoge solo en pantallas cortas. */
-/* Amarillo pleno, como la banda .sol de «¿Quiénes somos?». El color va
-   fijo y NO cambia de noche: es un objeto impreso, y una placa no se
-   apaga porque sea de noche. Negro sobre este amarillo da 13,5 y el
-   rojo de las palabras destacadas da 5,2: los dos pasan AA. */
-.bienvenida{
+/* La portada es el logo, una frase y los botones, y tiene que entrar de
+   una en la pantalla del teléfono: si los botones quedan abajo del
+   pliegue, no sirve para nada. Por eso el logo se mide también en vh y
+   encoge solo en pantallas cortas. */
+/* Amarillo pleno y liso, el mismo de la apertura. El color va fijo y NO
+   cambia de noche: es un objeto impreso, y una placa no se apaga porque
+   sea de noche. Negro sobre este amarillo da 13,5 y el rojo de la
+   palabra destacada da 5,2: los dos pasan AA. */
+.bienvenida{background:var(--amarillo);color:var(--sobre-color);overflow-x:clip}
+
+.bienvenida-tapa{
   min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
-  padding:clamp(20px,4vh,34px) 20px calc(20px + env(safe-area-inset-bottom));
-  background:var(--amarillo);color:var(--sobre-color);
-  text-align:left;position:relative;overflow:hidden
-}
-
-/* La trama de puntos de las serigrafías, la misma de la banda oscura.
-   Acá la tinta es negra: sobre amarillo, puntos amarillos no se ven. */
-.bienvenida::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(#1A1A1A 1px, transparent 1.1px);
-  background-size:10px 10px;opacity:.09
-}
-
-.bienvenida-adentro{
-  position:relative;z-index:1;flex:1;min-height:0;
-  display:flex;flex-direction:column;
-  width:100%;max-width:var(--ancho-max);margin:0 auto
+  width:100%;max-width:460px;margin:0 auto;
+  padding:clamp(16px,3vh,34px) 20px calc(10px + env(safe-area-inset-bottom));
+  text-align:center
 }
 
 .bienvenida .arriba{
-  flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;
-  gap:clamp(6px,1.4vh,14px)
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(18px,4.4vh,40px)
 }
 
-.bienvenida .dibujo{
-  width:min(128px,29vw);height:auto;margin-bottom:clamp(2px,1.4vh,12px)
+.bienvenida .dibujo{width:min(290px,72vw,44vh);height:auto}
+
+/* Angosta y apretada, como las letras del logo que tiene encima. En dos
+   renglones cortados a mano: se lee como un afiche. */
+.bienvenida-frase{
+  font-family:var(--fuente-sello);font-weight:900;font-stretch:72%;
+  font-size:clamp(30px,10.7vw,50px);line-height:.98;letter-spacing:-.01em;
+  text-transform:uppercase;margin:0
 }
 
-.bienvenida .ceja-lectura{margin:0}
+.bienvenida-frase em{font-style:normal;color:var(--rojo-solido)}
 
-/* Más chico que el grito de «¿Quiénes somos?»: allá la pantalla se
-   scrollea, acá el lema Y los botones tienen que entrar junto con el
-   titular en la pantalla de un teléfono. Si «Entrar» queda abajo del
-   pliegue, la portada deja de funcionar. */
-/* En mayúsculas, a diferencia de los gritos de «¿Quiénes somos?»: acá
-   el titular es el NOMBRE de la app, y el nombre se escribe igual que
-   en la cabecera. Un nombre en caja mixta y el mismo nombre en
-   versalitas dos pantallas después no parecen la misma marca. */
-.bienvenida .grito{
-  font-size:clamp(38px,10.4vw,62px);max-width:15ch;text-transform:uppercase
+.bienvenida .abajo{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
+
+.bienvenida-cuenta{display:flex;gap:10px}
+
+.bienvenida-cuenta .boton{
+  flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;
+  font-size:clamp(12px,3.6vw,14px);white-space:nowrap
 }
 
-.bienvenida .grito em{color:var(--rojo-solido)}
-
-.bienvenida .bajada-lectura{margin:clamp(8px,1.8vh,18px) 0 0;max-width:36ch}
-
-.bienvenida .abajo{
-  flex:0 0 auto;display:flex;flex-direction:column;gap:10px;
-  width:100%;max-width:420px;margin-top:clamp(14px,2.6vh,26px)
-}
-
-/* El color va atado a la banda, no al tema: --texto de noche es casi
+/* El color va atado a la placa, no al tema: --texto de noche es casi
    blanco y sobre el amarillo no se leería (1,3). */
-.bienvenida .sin-cuenta{
-  background:transparent;border:none;padding:12px;
-  font-family:var(--fuente-sub);font-size:16px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.04em;
-  color:var(--sobre-color);text-decoration:underline;text-underline-offset:3px
+.bienvenida-mas{
+  align-self:center;display:inline-flex;align-items:center;gap:5px;
+  min-height:44px;padding:0 14px;
+  font-family:var(--fuente-sub);font-size:15px;font-weight:500;
+  color:var(--sobre-color);text-decoration:none
+}
+
+/* La explicación, para quien baja a buscarla. Negra: con el amarillo de
+   arriba es el par de la agrupación. */
+.bienvenida-que{background:var(--negro);color:var(--sobre-negro);outline:none}
+
+.bienvenida-que-adentro{
+  max-width:460px;margin:0 auto;
+  padding:56px 20px calc(36px + env(safe-area-inset-bottom))
+}
+
+.bienvenida-que h2{
+  font-family:var(--fuente-sello);font-weight:900;font-stretch:72%;
+  font-size:clamp(30px,9.4vw,42px);line-height:1;letter-spacing:-.01em;
+  text-transform:uppercase;color:var(--amarillo);margin:0 0 26px;text-wrap:balance
+}
+
+.bienvenida-que ul{list-style:none;margin:0 0 24px;padding:0}
+
+.bienvenida-que li{padding:15px 0;border-top:1px solid rgba(255,255,255,.18);line-height:1.4}
+
+.bienvenida-que li strong{display:block;font-size:18px;margin-bottom:2px}
+
+.bienvenida-que p{margin:0 0 24px;line-height:1.5}
+
+.bienvenida-que .boton{background:var(--amarillo);color:var(--sobre-color)}
+
+.bienvenida-que .bienvenida-firma{
+  margin:26px 0 0;font-size:var(--letra-chica);text-align:center;
+  color:var(--sobre-negro-suave)
+}
+
+/* El logo arranca donde lo dejó la apertura y se corre a su lugar. Las
+   dos medidas las pone acomodarLogo(), en index.html. */
+@media (prefers-reduced-motion:no-preference) {
+.viene-de-apertura .dibujo{
+    animation:logo-a-su-lugar var(--mov-destacada) var(--mov-entra) backwards
+  }
+}
+
+@keyframes logo-a-su-lugar{
+  from{transform:translateY(var(--desde-y,0)) scale(var(--desde-escala,1))}
 }
 
 /* LO MISMO PARA «CREAR MI CUENTA», QUE SE HABÍA QUEDADO AFUERA.
@@ -230,6 +254,8 @@ body.antes-de-entrar{padding-bottom:0}
    sobre la cabecera negra, donde el que manda es el amarillo. */
 .bienvenida a:focus-visible,
 .bienvenida button:focus-visible{outline-color:var(--sobre-color)}
+
+.bienvenida-que button:focus-visible{outline-color:var(--amarillo)}
 
 /* ============================================================
    EL LOGO EN LA PORTADA
@@ -364,9 +390,10 @@ body.antes-de-entrar{padding-bottom:0}
 /* Estas nueve etiquetas son la navegación principal de la portada.
    Estaban en 11,5 px, tamaño de nota al pie. */
 .boton-cuadro .nombre{
-  font-family:var(--fuente-sub);font-weight:700;font-size:var(--letra-nota);line-height:1.14;
-  overflow-wrap:anywhere;
-  text-transform:uppercase;letter-spacing:.01em;
+  font-family:var(--fuente-sub);font-weight:700;line-height:1.16;
+  /* Sin mayúsculas desde el 27/12/2026: en mayúsculas «Inscripciones» y
+     «Autogestivos» no entraban y se cortaban sin guion. */
+  font-size:clamp(12.5px,3.8vw,15px);overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden
 }
 
@@ -415,28 +442,34 @@ body.antes-de-entrar{padding-bottom:0}
 
 .mi-cursada.pregunta .mi-cursada-rotulo + strong{margin-top:0}
 
-/* LAS TRES CARRERAS VAN UNA DEBAJO DE OTRA.
-   En fila no entran: en un teléfono de 360 px «Gestión del Riesgo» se
-   come media pantalla, y tres pastillas cortadas no se leen como tres
-   opciones. Apiladas, además, entra el nombre largo abajo, que es el
-   que distingue una licenciatura de una tecnicatura. */
-.pregunta-opciones{display:grid;gap:8px}
+/* De a dos y con el nombre corto solo: cuatro respuestas en dos
+   renglones, para que los accesos entren en la misma pantalla. El nombre
+   largo queda en el `title` y en «Mi año». */
+.pregunta-opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 .pregunta-opcion{
-  display:block;width:100%;text-align:left;
+  min-height:46px;min-width:0;padding:6px 8px;text-align:center;
   background:var(--superficie-2);border:1.5px solid var(--texto);
-  border-radius:var(--radio);padding:10px 13px;color:var(--texto)
+  border-radius:var(--radio);color:var(--texto);
+  font-family:var(--fuente-sub);font-weight:700;line-height:1.15;
+  font-size:clamp(13px,3.9vw,var(--letra-base))
 }
 
-.pregunta-opcion b{
-  display:block;font-family:var(--fuente-sub);font-weight:700;
-  font-size:var(--letra-base);letter-spacing:.02em;line-height:1.2
+.mi-cursada.pregunta > strong{margin-bottom:12px}
+
+@media (min-width:720px) {
+.pregunta-opciones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 }
 
-.pregunta-opcion small{
-  display:block;font-size:var(--letra-mini);line-height:1.3;
-  color:var(--texto-suave);margin-top:2px
+/* El renglón que invita a cargar las materias. */
+.mi-cursada.cargar-materias{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 15px;font-size:var(--letra-nota)
 }
+
+.mi-cursada.cargar-materias strong{font-size:17px;margin:0 0 3px}
+
+.cargar-materias .cuadro-flecha{font-size:22px;font-weight:700}
 
 /* En el hover va el color del texto ENTERO, no solo el del renglón
    chico: de noche el texto es claro, y dejarlo heredado sobre el
@@ -446,17 +479,8 @@ body.antes-de-entrar{padding-bottom:0}
 .pregunta-opcion:hover{
     background:var(--amarillo);border-color:var(--amarillo);color:var(--sobre-color)
   }
-
-.pregunta-opcion:hover small{color:var(--sobre-color)}
 }
 
-/* La salida del toque errado. Va debajo del botón y pesa menos que él
-   a propósito: es la respuesta menos probable de las dos. */
-.pregunta-volver{
-  display:block;width:100%;margin-top:10px;padding:6px;
-  background:none;border:none;color:var(--texto-suave);
-  font-size:var(--letra-densa);text-decoration:underline
-}
 
 /* El cuadro de acceso. Antes era un cajón blanco muerto al lado de
    catorce cajas que brillaban: dos idiomas de carga en la misma
@@ -755,9 +779,24 @@ body.antes-de-entrar{ padding-bottom:0 }
 .decilo-puerta > :not(.cuadro-flecha){grid-column:1}
 .decilo-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .decilo-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px;color:var(--amarillo)}
-.decilo-bajada{font-size:var(--letra-nota);line-height:1.35}
 .decilo-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
 .decilo-puerta:active{transform:translate(2px, 2px);box-shadow:none}
+
+/* ---------- Cursadas de verano (16/12/2026) ----------
+   La misma forma que Decilo y el Feriazo, en el celeste hondo de la
+   marca: el blanco encima da 7,7 y el amarillo del título 6,1. Los dos
+   colores son de marca y no se dan vuelta de noche. */
+.verano-puerta{
+  display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;
+  margin:4px 0 14px;padding:14px 16px;
+  background:var(--celeste-hondo);color:#FFFFFF;text-decoration:none;
+  border:2px solid var(--tinta-borde);border-radius:var(--radio);box-shadow:var(--sombra)
+}
+.verano-puerta > :not(.cuadro-flecha){grid-column:1}
+.verano-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.verano-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px;color:var(--amarillo)}
+.verano-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
+.verano-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
 /* ---------- Feriazo (24/10/2026) ----------
    La misma forma que Decilo, en amarillo: es para mirar, no para
@@ -772,7 +811,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .feriazo-puerta > :not(.cuadro-flecha){grid-column:1}
 .feriazo-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .feriazo-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px}
-.feriazo-bajada{font-size:var(--letra-nota);line-height:1.35}
 .feriazo-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700}
 .feriazo-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
@@ -794,7 +832,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .lme-puerta > :not(.cuadro-flecha){grid-column:1}
 .lme-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
 .lme-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px}
-.lme-bajada{font-size:var(--letra-nota);line-height:1.35;color:var(--texto-suave)}
 .lme-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700}
 
 /* En el celular las tres tapas no entran enteras: un tercio de 340 px
@@ -875,8 +912,8 @@ body.antes-de-entrar{ padding-bottom:0 }
 
 /* ============================================================
    EL MODO INGRESO (24/10 y 11/11/2026)
-   La pregunta es la tarjeta de «¿Qué estás estudiando?» (`.mi-cursada
-   .pregunta`, en la base). Lo de acá: lo que el modo esconde, y el
+   Se prende desde la tarjeta «¿Qué estudiás?» (`.mi-cursada.pregunta`,
+   en la base). Lo de acá: lo que el modo esconde, y el
    recorrido en cuatro etapas, con la de hoy abierta.
    ============================================================ */
 
@@ -888,6 +925,7 @@ body.antes-de-entrar{ padding-bottom:0 }
 [data-ingreso="si"] #cuenta-parciales,
 [data-ingreso="si"] #congreso-destacado,
 [data-ingreso="si"] .decilo-puerta,
+[data-ingreso="si"] .verano-puerta,
 [data-ingreso="si"] .lme,
 [data-ingreso="si"] .feriazo-puerta,
 [data-ingreso="si"] #kit-titulo,

@@ -102,7 +102,7 @@ espacios, glosario, quienes, fichas), va al final de
   Carga **antes** de `app.js` y no depende de nada.
 - `lib/desfase.js` — ataja el error de la primera carga después de
   cada publicación (HTML nuevo con `app.js` viejo de la caja) y recarga
-  una vez (17/11/2026, v111). Carga **antes** de `app.js` en todas las
+  una vez (17/11/2026, v117). Carga **antes** de `app.js` en todas las
   pantallas, no depende de nada y está en el armazón. Una pantalla
   nueva lo lleva igual que `lib/mudanza.js`.
 - `lib/fecha-al-calendario.js` — pasar una fecha al calendario del

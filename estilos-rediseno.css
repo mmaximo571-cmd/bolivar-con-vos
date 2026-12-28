@@ -450,6 +450,18 @@
    y no se parte en tres. Los botones ya traen su propio aire. */
 .barra-superior{grid-template-columns:88px 1fr 88px;gap:0}
 .barra-superior .marca-centro{gap:7px}
+/* Abajo de 375 px (los Android de 360, los iPhone viejos) no alcanza
+   para las dos cosas: con 88 de cada lado el nombre se partía en tres o
+   cuatro renglones y chocaba con la campana. Ahí la izquierda mide lo
+   que mide el menú. La marca queda 22 px corrida, y entera. */
+@media (max-width:374px){
+  .barra-superior{grid-template-columns:44px 1fr 88px}
+}
+@media (max-width:339px){
+  .barra-superior .marca-centro{gap:5px}
+  .barra-superior .marca-logo{height:32px}
+  .barra-superior .marca{font-size:14px}
+}
 .cabecera-derecha{display:flex;justify-content:flex-end}
 .campana{position:relative}
 .novedades-cerrar{

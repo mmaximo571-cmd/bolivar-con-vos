@@ -629,12 +629,43 @@ todo una entrada con el número, la fecha y el porqué.
    hoja (`css/pantallas/cartografias.css`) y sus guiones no van a la
    lista: los baja quien entre. Sin número nuevo, el pie y el buscador
    no sabrían que existe. */
-/* v111 (21/11/2026) La guardia del desfase: `lib/desfase.js`, nuevo,
+/* v112 (16/12/2026) Las cursadas de verano 2027 (`verano/`). Salta
+   v111 a propósito: ese número es de la guardia del desfase (PR #13),
+   que estaba abierta al mismo tiempo. Del armazón cambia solo
+   `app.js`: suma la pantalla al índice del pie, que es también de
+   donde sale el buscador del inicio. El inicio estrena la
+   puerta `.verano-puerta`, cuyo estilo está en `css/pantallas/inicio.css`:
+   esa hoja no es del armazón pero queda guardada por la regla del final,
+   y sin número nuevo la primera visita la serviría vieja y la puerta se
+   vería sin estilo. La pantalla, su hoja (`css/pantallas/verano.css`) y
+   las placas (`imagenes/verano/`) no van a la lista: las baja quien entre. */
+/* v113 (22/12/2026) Tres fechas de las cursadas de verano corregidas
+   (Sociología 23/2, Investigación Social II 1/3 y Trabajo Social IV
+   25/2). Cambian `verano/index.html` y las placas 5, 6 y 7
+   (`imagenes/verano/`). Las placas no son del armazón, pero las guarda
+   la regla del final, que sirve lo guardado primero: sin número nuevo,
+   quien ya abrió la pantalla vería las placas viejas una visita más. */
+/* v114 (27/12/2026) La portada nueva: logo, frase y botones, y la
+   explicación abajo. Cambia `css/pantallas/inicio.css`, que no es del
+   armazón pero queda guardada por la regla del final: sin número nuevo,
+   el `index.html` de hoy se vería con la hoja de ayer, o sea la portada
+   sin estilo. El logo grande (`imagenes/marca-roja-grande.webp`) no va a
+   la lista: lo baja quien entra al inicio. */
+/* v115 (27/12/2026) El inicio con menos texto: una sola pregunta, los
+   nombres enteros en los accesos y las puertas sin bajada. Cambian
+   juntos `index.html` y `css/pantallas/inicio.css`, que se guarda por la
+   regla del final: con la hoja de ayer, los botones de la pregunta
+   saldrían sin acomodar. */
+/* v116 (27/12/2026) La cabecera en celulares de menos de 375 px: el
+   nombre de la app vuelve a entrar en dos renglones. Cambia
+   `estilos-rediseno.css`, que es del armazón. */
+/* v117 (28/12/2026) La guardia del desfase: `lib/desfase.js`, nuevo,
    entra al armazón y lo cargan todas las pantallas antes de `app.js`.
    Ataja el ReferenceError de la primera carga después de cada
    publicación (HTML nuevo de la red con `app.js` viejo de la caja del
    service worker viejo: «respuestaIngreso is not defined», 64 veces
    del 11 al 17/11 en el inicio), no lo deja anotar y recarga una vez
    cuando el service worker nuevo toma el control. `app.js` cambia solo
-   en un comentario, y `sw.js` en otro. */
+   en un comentario, y `sw.js` en otro. Iba a ser v111: el número quedó
+   sin usar porque v112 a v116 se publicaron antes. */
 ```
