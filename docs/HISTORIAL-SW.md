@@ -659,4 +659,13 @@ todo una entrada con el número, la fecha y el porqué.
 /* v116 (27/12/2026) La cabecera en celulares de menos de 375 px: el
    nombre de la app vuelve a entrar en dos renglones. Cambia
    `estilos-rediseno.css`, que es del armazón. */
+/* v117 (28/12/2026) La guardia del desfase: `lib/desfase.js`, nuevo,
+   entra al armazón y lo cargan todas las pantallas antes de `app.js`.
+   Ataja el ReferenceError de la primera carga después de cada
+   publicación (HTML nuevo de la red con `app.js` viejo de la caja del
+   service worker viejo: «respuestaIngreso is not defined», 64 veces
+   del 11 al 17/11 en el inicio), no lo deja anotar y recarga una vez
+   cuando el service worker nuevo toma el control. `app.js` cambia solo
+   en un comentario, y `sw.js` en otro. Iba a ser v111: el número quedó
+   sin usar porque v112 a v116 se publicaron antes. */
 ```
