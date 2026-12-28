@@ -651,4 +651,9 @@ todo una entrada con el número, la fecha y el porqué.
    el `index.html` de hoy se vería con la hoja de ayer, o sea la portada
    sin estilo. El logo grande (`imagenes/marca-roja-grande.webp`) no va a
    la lista: lo baja quien entra al inicio. */
+/* v115 (27/12/2026) El inicio con menos texto: una sola pregunta, los
+   nombres enteros en los accesos y las puertas sin bajada. Cambian
+   juntos `index.html` y `css/pantallas/inicio.css`, que se guarda por la
+   regla del final: con la hoja de ayer, los botones de la pregunta
+   saldrían sin acomodar. */
 ```

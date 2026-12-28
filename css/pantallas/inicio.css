@@ -390,9 +390,10 @@ body.antes-de-entrar{padding-bottom:0}
 /* Estas nueve etiquetas son la navegación principal de la portada.
    Estaban en 11,5 px, tamaño de nota al pie. */
 .boton-cuadro .nombre{
-  font-family:var(--fuente-sub);font-weight:700;font-size:var(--letra-nota);line-height:1.14;
-  overflow-wrap:anywhere;
-  text-transform:uppercase;letter-spacing:.01em;
+  font-family:var(--fuente-sub);font-weight:700;line-height:1.16;
+  /* Sin mayúsculas desde el 27/12/2026: en mayúsculas «Inscripciones» y
+     «Autogestivos» no entraban y se cortaban sin guion. */
+  font-size:clamp(12.5px,3.8vw,15px);overflow-wrap:break-word;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden
 }
 
@@ -441,28 +442,34 @@ body.antes-de-entrar{padding-bottom:0}
 
 .mi-cursada.pregunta .mi-cursada-rotulo + strong{margin-top:0}
 
-/* LAS TRES CARRERAS VAN UNA DEBAJO DE OTRA.
-   En fila no entran: en un teléfono de 360 px «Gestión del Riesgo» se
-   come media pantalla, y tres pastillas cortadas no se leen como tres
-   opciones. Apiladas, además, entra el nombre largo abajo, que es el
-   que distingue una licenciatura de una tecnicatura. */
-.pregunta-opciones{display:grid;gap:8px}
+/* De a dos y con el nombre corto solo: cuatro respuestas en dos
+   renglones, para que los accesos entren en la misma pantalla. El nombre
+   largo queda en el `title` y en «Mi año». */
+.pregunta-opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 .pregunta-opcion{
-  display:block;width:100%;text-align:left;
+  min-height:46px;min-width:0;padding:6px 8px;text-align:center;
   background:var(--superficie-2);border:1.5px solid var(--texto);
-  border-radius:var(--radio);padding:10px 13px;color:var(--texto)
+  border-radius:var(--radio);color:var(--texto);
+  font-family:var(--fuente-sub);font-weight:700;line-height:1.15;
+  font-size:clamp(13px,3.9vw,var(--letra-base))
 }
 
-.pregunta-opcion b{
-  display:block;font-family:var(--fuente-sub);font-weight:700;
-  font-size:var(--letra-base);letter-spacing:.02em;line-height:1.2
+.mi-cursada.pregunta > strong{margin-bottom:12px}
+
+@media (min-width:720px) {
+.pregunta-opciones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 }
 
-.pregunta-opcion small{
-  display:block;font-size:var(--letra-mini);line-height:1.3;
-  color:var(--texto-suave);margin-top:2px
+/* El renglón que invita a cargar las materias. */
+.mi-cursada.cargar-materias{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 15px;font-size:var(--letra-nota)
 }
+
+.mi-cursada.cargar-materias strong{font-size:17px;margin:0 0 3px}
+
+.cargar-materias .cuadro-flecha{font-size:22px;font-weight:700}
 
 /* En el hover va el color del texto ENTERO, no solo el del renglón
    chico: de noche el texto es claro, y dejarlo heredado sobre el
@@ -472,17 +479,8 @@ body.antes-de-entrar{padding-bottom:0}
 .pregunta-opcion:hover{
     background:var(--amarillo);border-color:var(--amarillo);color:var(--sobre-color)
   }
-
-.pregunta-opcion:hover small{color:var(--sobre-color)}
 }
 
-/* La salida del toque errado. Va debajo del botón y pesa menos que él
-   a propósito: es la respuesta menos probable de las dos. */
-.pregunta-volver{
-  display:block;width:100%;margin-top:10px;padding:6px;
-  background:none;border:none;color:var(--texto-suave);
-  font-size:var(--letra-densa);text-decoration:underline
-}
 
 /* El cuadro de acceso. Antes era un cajón blanco muerto al lado de
    catorce cajas que brillaban: dos idiomas de carga en la misma
@@ -781,7 +779,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .decilo-puerta > :not(.cuadro-flecha){grid-column:1}
 .decilo-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .decilo-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px;color:var(--amarillo)}
-.decilo-bajada{font-size:var(--letra-nota);line-height:1.35}
 .decilo-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
 .decilo-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
@@ -798,7 +795,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .verano-puerta > :not(.cuadro-flecha){grid-column:1}
 .verano-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .verano-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px;color:var(--amarillo)}
-.verano-bajada{font-size:var(--letra-nota);line-height:1.35}
 .verano-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700;color:var(--amarillo)}
 .verano-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
@@ -815,7 +811,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .feriazo-puerta > :not(.cuadro-flecha){grid-column:1}
 .feriazo-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .feriazo-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px}
-.feriazo-bajada{font-size:var(--letra-nota);line-height:1.35}
 .feriazo-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700}
 .feriazo-puerta:active{transform:translate(2px, 2px);box-shadow:none}
 
@@ -837,7 +832,6 @@ body.antes-de-entrar{ padding-bottom:0 }
 .lme-puerta > :not(.cuadro-flecha){grid-column:1}
 .lme-ceja{font-size:var(--letra-mini);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
 .lme-titulo{font-family:var(--fuente-titulo);font-size:clamp(22px, 6vw, 28px);line-height:1.05;margin:3px 0 4px}
-.lme-bajada{font-size:var(--letra-nota);line-height:1.35;color:var(--texto-suave)}
 .lme-puerta .cuadro-flecha{grid-column:2;grid-row:1 / span 3;font-size:22px;font-weight:700}
 
 /* En el celular las tres tapas no entran enteras: un tercio de 340 px
@@ -918,8 +912,8 @@ body.antes-de-entrar{ padding-bottom:0 }
 
 /* ============================================================
    EL MODO INGRESO (24/10 y 11/11/2026)
-   La pregunta es la tarjeta de «¿Qué estás estudiando?» (`.mi-cursada
-   .pregunta`, en la base). Lo de acá: lo que el modo esconde, y el
+   Se prende desde la tarjeta «¿Qué estudiás?» (`.mi-cursada.pregunta`,
+   en la base). Lo de acá: lo que el modo esconde, y el
    recorrido en cuatro etapas, con la de hoy abierta.
    ============================================================ */
 

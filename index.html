@@ -236,9 +236,9 @@ setTimeout(function(){
     <!-- LA ALARMA: se anota sola cuando abre la inscripción a una mesa -->
     <div id="alarma"></div>
 
-    <!-- EL MODO INGRESO (24/10 y 11/11/2026). A quien todavía no eligió
-         carrera se le pregunta si empieza en 2027; con el modo prendido
-         (acá o en el ☰), acá va el recorrido de acá a marzo, etapa por
+    <!-- EL MODO INGRESO (24/10 y 11/11/2026). Se prende con
+         «Empiezo en 2027», en la pregunta de la carrera, o en el ☰. Con
+         el modo prendido, acá va el recorrido de acá a marzo, etapa por
          etapa, y los accesos de abajo pasan a ser los de ingreso. Lo
          que no le sirve todavía (Decilo, el Feriazo, Leé mirá escuchá,
          el kit, los parciales) lo esconde `[data-ingreso]` en
@@ -333,9 +333,8 @@ setTimeout(function(){
          (amarillo). Un link entero, sin JavaScript; el guion de al lado
          la saca cuando terminan las propuestas (la última es el 24/3). -->
     <a class="verano-puerta" href="verano/">
-      <span class="verano-ceja">Cursadas de verano 2027</span>
+      <span class="verano-ceja">Cursadas, finales y acompañamientos</span>
       <span class="verano-titulo">+25 propuestas de verano</span>
-      <span class="verano-bajada">Cursadas intensivas, preparación de finales y acompañamientos. Horarios y cómo anotarte.</span>
       <span class="cuadro-flecha" aria-hidden="true">→</span>
     </a>
     <script>
@@ -350,9 +349,8 @@ setTimeout(function(){
          único del inicio donde se le escribe al centro y no se lee. Un
          link entero, sin JavaScript. -->
     <a class="decilo-puerta" href="decilo/">
-      <span class="decilo-ceja">Sin cuenta y sin nombre</span>
+      <span class="decilo-ceja">Pedidos y reclamos, sin tu nombre</span>
       <span class="decilo-titulo">Decilo</span>
-      <span class="decilo-bajada">Un pedido, un reclamo o una propuesta para el CEFTS. Te contestamos a la vista de todos.</span>
       <span class="cuadro-flecha" aria-hidden="true">→</span>
     </a>
 
@@ -364,9 +362,8 @@ setTimeout(function(){
          está por verse. Si la lista no llega, queda la puerta sola. -->
     <section class="lme" aria-labelledby="lme-titulo">
       <a class="lme-puerta" href="estudiemos/arsenal/">
-        <span class="lme-ceja">Libros, pelis y revistas que recomendamos</span>
+        <span class="lme-ceja">Libros, pelis y revistas</span>
         <span class="lme-titulo" id="lme-titulo">Leé, mirá, escuchá</span>
-        <span class="lme-bajada">Cada uno con el porqué. Guardá lo que quieras para el finde.</span>
         <span class="cuadro-flecha" aria-hidden="true">→</span>
       </a>
       <div class="lme-riel" id="lme-riel" hidden></div>
@@ -377,9 +374,8 @@ setTimeout(function(){
          para escribirle al centro, es para mirar. Un link entero, sin
          JavaScript. -->
     <a class="feriazo-puerta" href="feriazo/">
-      <span class="feriazo-ceja">Estudiantes y trabajadores</span>
+      <span class="feriazo-ceja">Emprendimientos de la facu</span>
       <span class="feriazo-titulo">Feriazo</span>
-      <span class="feriazo-bajada">Lo que hace la gente de la facu, con su Instagram. Acá no se vende: se conoce.</span>
       <span class="cuadro-flecha" aria-hidden="true">→</span>
     </a>
 
@@ -1300,6 +1296,12 @@ addEventListener('pageshow', function(ev){
      pedirle que decida entrar a una pantalla que todavía no sabe qué
      le va a mostrar.
 
+     UNA PREGUNTA Y CUATRO RESPUESTAS (27/12/2026). Eran dos tarjetas,
+     una arriba de la otra —«¿Empezás la facu en 2027?» y «¿Qué estás
+     estudiando?»—, con un párrafo cada una: 580 px antes del primer
+     acceso. «Empiezo en 2027» es una respuesta más a la misma pregunta,
+     y los botones se explican solos.
+
      Lo que contesta acá no se queda acá: se escribe en la misma llave
      que usa «Mi año», así que al entrar no se le vuelve a preguntar la
      carrera y cae derecho en el diálogo que carga la trayectoria.
@@ -1318,34 +1320,30 @@ addEventListener('pageshow', function(ev){
     const c = carreraElegida();
 
     if (!c){
+      const respuesta = respuestaIngreso();
+      const ofrecerIngreso = modoIngresoVigente() && !respuesta;
       caja.innerHTML = `
         <div class="mi-cursada pregunta">
-          <strong>¿Qué estás estudiando?</strong>
-          <p>Decinos tu carrera y la app deja de mostrarte lo mismo que
-             a todo el mundo.</p>
-          <div class="pregunta-opciones">
+          <strong id="pregunta-carrera">${modoIngreso() ? '¿Qué vas a estudiar?' : '¿Qué estudiás?'}</strong>
+          <div class="pregunta-opciones" role="group" aria-labelledby="pregunta-carrera">
             ${CARRERAS_PORTADA.map(x => `
-              <button class="pregunta-opcion" type="button" data-carrera="${esc(x.id)}">
-                <b>${esc(x.corto)}</b>
-                <small>${esc(x.largo)}</small>
-              </button>`).join('')}
+              <button class="pregunta-opcion" type="button" data-carrera="${esc(x.id)}"
+                      title="${esc(x.largo)}">${esc(x.corto)}</button>`).join('')}
+            ${ofrecerIngreso ? `
+              <button class="pregunta-opcion" type="button" data-ingresante="si">Empiezo en 2027</button>` : ''}
           </div>
         </div>`;
       return;
     }
 
+    /* Un renglón y no una tarjeta con párrafo: la carrera equivocada se
+       corrige en la fila de chips, que está justo abajo. */
     caja.innerHTML = `
-      <div class="mi-cursada pregunta">
-        <span class="mi-cursada-rotulo">${esc(c.corto)}</span>
-        <strong>¿Querés cargar tu trayectoria académica?</strong>
-        <p>Marcás una vez las materias que ya hiciste y la app te dice
-           qué podés cursar, qué podés promocionar y qué se te destraba
-           con cada final.</p>
-        <a class="boton ancho" href="carrera/">Cargar mi trayectoria</a>
-        <button class="pregunta-volver" type="button" data-volver>
-          No estudio ${esc(c.corto)}
-        </button>
-      </div>`;
+      <a class="mi-cursada pregunta cargar-materias" href="carrera/">
+        <span><strong>Cargá tus materias</strong>
+          Y mirá qué podés cursar</span>
+        <span class="cuadro-flecha" aria-hidden="true">→</span>
+      </a>`;
   }
 
   /* El botón que se tocó desaparece con el paso que lo contenía. Con
@@ -1354,7 +1352,7 @@ addEventListener('pageshow', function(ev){
      acá para enterarse de qué pasó. Se lo lleva a lo que sigue, que
      además es la forma de que el lector lea la respuesta nueva. */
   function seguirElFoco(caja){
-    const siguiente = caja.querySelector('.boton, .pregunta-opcion');
+    const siguiente = caja.querySelector('.cargar-materias, .mi-cursada[href], .pregunta-opcion');
     if (siguiente) siguiente.focus();
   }
 
@@ -1374,9 +1372,12 @@ addEventListener('pageshow', function(ev){
       seguirElFoco(caja);
       return;
     }
-    if (e.target.closest('[data-volver]')){
-      anotarCarrera(null);
-      seguirElFoco(caja);
+    /* Prender el modo ya repinta todo (aviso `bolivar:ingreso`). El
+       foco va al título del recorrido, que es lo que apareció. */
+    if (e.target.closest('[data-ingresante]')){
+      ponerModoIngreso(true);
+      const t = document.getElementById('modo-ingreso-titulo');
+      if (t) t.focus();
     }
   });
 
@@ -1440,10 +1441,10 @@ addEventListener('pageshow', function(ev){
          2028, que es la última fecha de la pantalla; para el ingreso
          2028 se cambia el texto, no se saca. */
       { titulo:'Anotarte para 2027',
-        texto:'La inscripción va del 9 de noviembre al 11 de diciembre: el formulario por internet y los papeles en la facultad. Qué tener listo y las fechas que no se pueden pasar.',
+        texto:'Las fechas y los papeles que tenés que juntar.',
         url:'ingreso/' },
       { titulo:'Trámites básicos',
-        texto:'Lo primero que vas a tener que hacer sí o sí: inscribirte, sacar constancias, anotarte a finales.',
+        texto:'Inscribirte, constancias y finales.',
         url: buscarCat('Inscripciones') },
       /* Esta tarjeta prometió durante meses un glosario y llevaba a la
          página de la agrupación: la palabra «glosario» aparecía una
@@ -1451,19 +1452,19 @@ addEventListener('pageshow', function(ev){
          la pantalla. Va con enlace fijo y no con `buscarCat`, porque
          no es una categoría de Info útil sino una pantalla propia. */
       { titulo:'Glosario universitario',
-        texto:'Qué es una cursada, un final, una promoción, una correlativa. El vocabulario de la facu, explicado entre nosotres.',
+        texto:'Las palabras de la facu, explicadas.',
         url:'glosario/' },
       /* Llevaba a «Dónde curso» y prometía aulas y sala de informática.
          Desde el 13/9 lleva a Espacios autogestivos, así que el texto
          dice lo que hay ahí: las aulas siguen en Info útil. */
       { titulo:'Buffet y fotocopiadora',
-        texto:'Horarios, la app del buffet y el WhatsApp de la fotocopiadora para pedir tus apuntes.',
+        texto:'Horarios y cómo pedir tus apuntes.',
         url:'espacios/' },
       /* Para quien no es de La Plata (11/10/2026): llegar el primer día
          es lo primero de todo, pero va último porque las otras tres le
          sirven a cualquiera. */
       { titulo:'Cómo llegar a la facu',
-        texto:'Qué micro tomar desde la estación, la terminal o el centro, y cómo se leen las calles con números.',
+        texto:'Qué micro tomar y dónde bajarte.',
         url:'llegar/' }
     ];
     document.getElementById('kit').innerHTML = kit.map((k, n) => `
@@ -1621,31 +1622,10 @@ addEventListener('pageshow', function(ev){
     if (!caja) return;
     const respuesta = respuestaIngreso();
 
-    if (!modoIngresoVigente() || respuesta === 'no'
-        || (!respuesta && carreraElegidaApp())){
+    /* Sin respuesta no hay nada acá: la pregunta la hace la tarjeta de
+       la carrera (dibujarPregunta). */
+    if (!modoIngresoVigente() || !respuesta || respuesta === 'no'){
       caja.innerHTML = '';
-      return;
-    }
-
-    if (!respuesta){
-      caja.innerHTML = `
-        <div class="mi-cursada pregunta modo-ingreso-pregunta">
-          <strong>¿Empezás la facu en 2027?</strong>
-          <p>Te mostramos solo lo que necesitás para arrancar: anotarte, conocer
-             al resto de les ingresantes y llegar al primer día sin perderte.</p>
-          <div class="pregunta-opciones">
-            <button class="pregunta-opcion" type="button" data-ingresante="si">Sí, empiezo en 2027</button>
-            <button class="pregunta-opcion" type="button" data-ingresante="no">No, ya curso</button>
-          </div>
-        </div>`;
-      caja.querySelectorAll('[data-ingresante]').forEach(b => b.addEventListener('click', () => {
-        ponerModoIngreso(b.dataset.ingresante === 'si');
-        pintarModoIngreso();
-        /* El botón tocado desapareció: el foco va al título nuevo y no
-           se pierde al principio de la página. */
-        const t = document.getElementById('modo-ingreso-titulo');
-        if (t) t.focus();
-      }));
       return;
     }
 
@@ -2078,7 +2058,7 @@ addEventListener('pageshow', function(ev){
         bajada:'El mail de cada materia' }
     ],
     fono: [
-      { ico:'plan',          emoji:'🧠', nombre:'Anatomofisiología', url:'anatomo/',
+      { ico:'plan',          emoji:'🧠', nombre:'Anatomo\u00ADfisiología', url:'anatomo/',
         bajada:'El programa, módulo por módulo' },
       { ico:'estudiemos',    emoji:'📐', nombre:'Fichas',            url:'estudiemos/fichas/',
         bajada:'Resúmenes para repasar' }
@@ -2130,7 +2110,7 @@ addEventListener('pageshow', function(ev){
   function accesosDeIngreso(){
     const categoria = (id, nombre, bajada, emoji) => {
       const c = categorias.find(x => x.id === id);
-      return { dibujo: c ? iconoDeCategoria(c) : emoji, nombre: c ? c.nombre : nombre,
+      return { dibujo: c ? iconoDeCategoria(c) : emoji, nombre,
                bajada, url: 'tramites/' + (c ? '?categoria=' + id : '') };
     };
     return [
@@ -2196,9 +2176,13 @@ addEventListener('pageshow', function(ev){
                           bajada:'Dónde pedir ayuda y tus derechos',
                           url:'salud-mental/' };
     const cupo = 7 - propias.length;
+    /* EL NOMBRE CORTO, SOLO PARA EL CUADRO. En Info útil la categoría se
+       sigue llamando como en la base; acá hay 90 px y salían «CORRELATI…»
+       e «INSCRIPCION / ES». */
+    const nombreCorto = { 5:'Plan de estudios', 3:'Becas' };
     const puertas = enFila.filter(c => c.id !== 4).slice(0, cupo - 1)
       .map(c => ({
-        dibujo: iconoDeCategoria(c), nombre: c.nombre,
+        dibujo: iconoDeCategoria(c), nombre: nombreCorto[c.id] || c.nombre,
         bajada: bajadaDeCategoria(c),
         url: c.id === 8 ? 'donde-curso/' : 'tramites/?categoria=' + c.id
       }));
@@ -2259,6 +2243,7 @@ addEventListener('pageshow', function(ev){
      accesos. Lo demás que se esconde lo esconde el CSS. */
   document.addEventListener('bolivar:ingreso', () => {
     pintarModoIngreso();
+    pintarMiCursada();
     pintarAccesos();
   });
 
