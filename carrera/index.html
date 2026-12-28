@@ -303,6 +303,7 @@
 <script src="../lib/mudanza.js"></script>
 <script src="../lib/desfase.js"></script>
 <script src="../app.js"></script>
+<script src="../lib/materias.js"></script>
 <script src="../fondo-red.js"></script>
 <script src="plan.js"></script>
 <script src="plan-prof.js"></script>
@@ -2144,6 +2145,8 @@ function abrirHoja(cod){
       </a>` : ''}
 
     <div class="veredicto ${s.clase}">${NOMBRE_CLASE[s.clase]}</div>
+    <a class="boton borde ancho" href="${esc(urlMateria('../', idApp(PLAN), m.cod))}">
+      Ver la página de la materia</a>
 
     <div class="titulo-seccion">CÓMO VENÍS CON ESTA MATERIA</div>
     <div class="opciones-estado">

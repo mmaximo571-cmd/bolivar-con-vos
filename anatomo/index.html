@@ -89,6 +89,17 @@
    son de terceros y tienen licencia Creative Commons: la atribución
    que se muestra abajo de cada uno NO ES OPCIONAL, la pide la licencia.
    ============================================================ */
+/* EL VISOR DE LA APP (17/11/2026). Un módulo con `visor` en la base
+   lleva a `3d/` abierto en esa vista. A diferencia de Sketchfab, ahí
+   cada pieza se toca y dice qué hace, y se puede practicar. Las vistas
+   son las de `3d/piezas.js`; si se suma una, va también acá. Va arriba
+   de `anatomo()`: con la guía guardada se dibuja en el acto. */
+const VISTAS_VISOR = {
+  laringe:     'la laringe: cartílagos, músculos intrínsecos y ligamentos',
+  deglucion:   'la deglución: lengua, velo del paladar, faringe e hioides',
+  respiracion: 'la respiración: nariz, árbol bronquial, diafragma y costillas'
+};
+
 (async function anatomo(){
   document.getElementById('cabecera').innerHTML = htmlCabecera();
   document.getElementById('pie').innerHTML = htmlPie();
@@ -266,16 +277,6 @@ function pintar(g){
   });
 }
 })();
-
-/* EL VISOR DE LA APP (17/11/2026). Un módulo con `visor` en la base
-   lleva a `3d/` abierto en esa vista. A diferencia de Sketchfab, ahí
-   cada pieza se toca y dice qué hace, y se puede practicar. Las vistas
-   son las de `3d/piezas.js`; si se suma una, va también acá. */
-const VISTAS_VISOR = {
-  laringe:     'la laringe: cartílagos, músculos intrínsecos y ligamentos',
-  deglucion:   'la deglución: lengua, velo del paladar, faringe e hioides',
-  respiracion: 'la respiración: nariz, árbol bronquial, diafragma y costillas'
-};
 
 function bloqueVisor(vista){
   return `

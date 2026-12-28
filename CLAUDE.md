@@ -50,7 +50,7 @@ se partieron el inicio y el panel (28/12/2026).
 |---|---|---|
 | `css/tokens.css` (310 líneas) | colores, tipografías, redondeos, sombras, modo oscuro | **cualquier cambio de aspecto de toda la app empieza y termina acá** |
 | `css/base/01..12-*.css` | lo que usan todas, partido en doce componentes (ver abajo) | cuando la regla es de un componente compartido |
-| `css/pantallas/*.css` | lo que usa **una sola** pantalla: `carrera`, `inicio`, `estudiemos`, `consejo`, `trayecto`, `anatomo`, `anatomo-3d` (todas sus clases empiezan con `v3d-`), `tramites`, `salud-mental`, `cartografias` (todas sus clases empiezan con `carto-`). Excepción: `tramites.css` la carga también Salud mental, entera y a propósito (usa sus acordeones). Otra: `feriazo.css` la cargan `feriazo/`, `feriazo/sumar/` y `cargar/` (por la tarjeta que se ve al revisar); todas sus clases empiezan con `fz-` | cuando el cambio es de esa pantalla; si es de `tramites.css`, mirar también Salud mental |
+| `css/pantallas/*.css` | lo que usa **una sola** pantalla: `carrera`, `inicio`, `estudiemos`, `consejo`, `trayecto`, `anatomo`, `anatomo-3d` (todas sus clases empiezan con `v3d-`), `tramites`, `salud-mental`, `cartografias` (todas sus clases empiezan con `carto-`), `materia` (todas sus clases empiezan con `mat-`). Excepción: `tramites.css` la carga también Salud mental, entera y a propósito (usa sus acordeones). Otra: `feriazo.css` la cargan `feriazo/`, `feriazo/sumar/` y `cargar/` (por la tarjeta que se ve al revisar); todas sus clases empiezan con `fz-` | cuando el cambio es de esa pantalla; si es de `tramites.css`, mirar también Salud mental |
 | `estilos-rediseno.css` | el rediseño de las tarjetas; **carga último, así que en las tarjetas manda este** | ojo: si una regla de tarjeta no hace efecto, está pisada desde acá |
 
 La regla del reparto: una clase que usa más de una pantalla, o que
@@ -130,7 +130,13 @@ espacios, glosario, quienes, fichas), va al final de
   `traerHorarios(db, raiz)` lee la tabla `horarios`, que carga el equipo
   en el panel (sección «Materias»), y si está vacía usa
   `donde-curso/horarios.csv`. Después de `config.js`; lo cargan Dónde
-  curso y el panel. No va al armazón.
+  curso, `materia/` y el panel. No va al armazón.
+- `lib/materias.js` — una materia es carrera + código de
+  `carrera/plan*.js`: la lista de todas, `urlMateria()` y el
+  emparejado por nombre. Después de `app.js`, en `materia/`, el inicio,
+  `estudiemos/`, `carrera/` y `catedras/`. No va al armazón. La página
+  es `materia/` (guion en `materia/materia.js`); las fichas salen ahí
+  por su `data-materias`.
 - `lib/voy.js` — «Voy» y «Me anoto» (30/9/2026): la marca al azar del
   teléfono, qué marcó, marcar y desmarcar, el número para el grupo y
   compartir por WhatsApp. Después de `app.js`, en `agenda/` y en el

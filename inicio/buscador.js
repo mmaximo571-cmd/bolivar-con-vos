@@ -133,6 +133,17 @@ const PALABRAS_DE_PANTALLA = {
    se hace esperar a nadie mirando una pantalla en blanco. */
 let catedras = null, yaPediCatedras = false;
 
+/* Las materias salen de los planes, que se piden con la segunda letra. */
+let materiasBuscables = null;
+function pedirMaterias(){
+  if (materiasBuscables) return;
+  cargarPlanes('').then(lista => {
+    if (materiasBuscables) return;
+    materiasBuscables = lista;
+    if (entrada.value.trim().length >= 2) buscar();
+  }, () => { /* sin red se busca en lo demás */ });
+}
+
 function pedirCatedras(){
   if (yaPediCatedras || !db) return;
   yaPediCatedras = true;
@@ -246,6 +257,7 @@ function buscar(){
 
   pedirCatedras();
   pedirFichas();
+  pedirMaterias();
 
   const hoy = hoyISO();
   const tiene = (...partes) => normalizar(partes.filter(Boolean).join(' ')).includes(q);
@@ -274,13 +286,19 @@ function buscar(){
     .filter((p, i, todas) => !p.serie_id || todas.findIndex(x => x.serie_id === p.serie_id) === i)
     .slice(0, 4);
 
+  /* Las de tu carrera primero: es lo que ordena materias y fichas. */
+  const tuya = (carreraElegidaApp() || {}).id;
+  const mHit = buscarMaterias(materiasBuscables || [], escrito, tuya).slice(0, 4);
+
+  /* La cátedra de una materia que ya sale arriba no se repite: el
+     contacto está en su página. */
   const cHit = (catedras || [])
     .filter(c => tiene(c.materia, c.materia_cod, (c.mails || []).join(' ')))
+    .filter(c => !mHit.some(m => m.carrera === c.carrera && m.cod === c.materia_cod))
     .slice(0, 4);
 
   /* Las de tu carrera primero: «ficha» a secas trae las de todas, y
      sin esto las cuatro primeras eran siempre de Fono. */
-  const tuya = (carreraElegidaApp() || {}).id;
   const eHit = (fichas || [])
     .filter(f => tiene(f.titulo, f.detalle, f.tipo, f.mas))
     .sort((a, b) => (b.carreras.includes(tuya) ? 1 : 0) - (a.carreras.includes(tuya) ? 1 : 0))
@@ -293,7 +311,7 @@ function buscar(){
     .slice(0, 3);
 
   const total = tHit.length + fHit.length + pHit.length +
-                eHit.length + cHit.length + gHit.length + sHit.length;
+                eHit.length + mHit.length + cHit.length + gHit.length + sHit.length;
 
   tituloRes.textContent = total
     ? `${total} ${total === 1 ? 'RESULTADO' : 'RESULTADOS'}`
@@ -322,6 +340,10 @@ function buscar(){
       [rangoLindo(p.fecha_desde, p.fecha_hasta), p.hora, p.lugar]
         .filter(Boolean).join(' · ') || recortar(p.cuerpo, 120),
       (p.fecha_hasta || p.fecha_desde || '') >= hoy ? 'Fecha' : 'Fecha que ya pasó')).join('') +
+
+    mHit.map(m => resultado(urlMateria('', m.carrera, m.cod), m.nombre,
+      { ts:'Trabajo Social', fono:'Fonoaudiología', tgcr:'Gestión del Riesgo' }[m.carrera] +
+      ' · ' + m.anio + '° año', 'Materia')).join('') +
 
     /* Antes que la cátedra: quien busca «laringe» quiere estudiarla,
        no el mail de la materia. */
