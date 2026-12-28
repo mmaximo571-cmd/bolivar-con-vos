@@ -165,7 +165,7 @@ function anotar(tipo, detalle){
     if (esPrueba()) return;
     const cfg = window.BOLIVAR_CONFIG;
     if (!cfg || !cfg.url || !cfg.anonKey) return;
-    fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/sucesos', {
+    return fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/sucesos', {
       method: 'POST',
       /* `keepalive` es lo que permite que el aviso llegue aunque la
          persona cierre la pantalla en el mismo momento. */
@@ -182,7 +182,8 @@ function anotar(tipo, detalle){
         detalle:     detalle ? String(detalle).slice(0, 300) : null,
         dispositivo: queAparato()
       }])
-    }).catch(function(){ /* si no se pudo anotar, no es asunto de nadie */ });
+    }).then(function(r){ return r.ok; })
+      .catch(function(){ /* si no se pudo anotar, no es asunto de nadie */ });
   } catch(e){ /* idem */ }
 }
 
@@ -232,6 +233,95 @@ document.addEventListener('click', function(ev){
   } catch(e){ /* un link raro no tiene que romper el toque */ }
 });
 
+/* ------------------------------------------------------------
+   TELEFONOS POR SEMANA (28/12/2026)
+
+   Las visitas no dicen cuanta gente es. Para saberlo sin ponerle
+   un numero a nadie, la cuenta la hace el telefono: guarda ACA la
+   ultima semana en que aviso, y la primera visita de cada semana
+   manda un solo hito. Sumando los tres salen los telefonos
+   distintos de la semana, y la parte que volvió.
+
+   A la base no llega ninguna marca: no se pueden unir dos semanas
+   del mismo telefono.
+   ------------------------------------------------------------ */
+const LLAVE_SEMANA = 'bolivar-semana';
+
+/* El lunes de la semana de `fecha`, como número de día: restar dos
+   da la distancia sin líos de cambio de hora. */
+function lunesDe(fecha){
+  const dia = Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) / 864e5;
+  return dia - (fecha.getDay() + 6) % 7;
+}
+
+function contarTelefono(){
+  try {
+    const ahora = lunesDe(new Date());
+    const antes = Number(localStorage.getItem(LLAVE_SEMANA)) || 0;
+    if (antes >= ahora) return;
+    /* Se guarda ANTES de mandar: sin dónde guardar (modo privado)
+       tira acá y no se cuenta, en vez de contarse en cada visita. */
+    localStorage.setItem(LLAVE_SEMANA, String(ahora));
+    const envio = anotar('hito', !antes ? 'teléfono: primera vez'
+      : ahora - antes === 7 ? 'teléfono: volvió'
+      : 'teléfono: volvió tras una pausa');
+    /* Si no salió (sin señal, o una prueba), se intenta la próxima. */
+    const deshacer = () => antes
+      ? localStorage.setItem(LLAVE_SEMANA, String(antes))
+      : localStorage.removeItem(LLAVE_SEMANA);
+    if (!envio) return deshacer();
+    envio.then(function(llego){ if (!llego) deshacer(); });
+  } catch(e){ /* contar no puede romper nada */ }
+}
+
+/* ------------------------------------------------------------
+   ¿TE SIRVIÓ? (28/12/2026)
+
+   Al final de las pantallas a las que se entra a buscar algo. Se
+   contesta con un toque y no se vuelve a preguntar en esa pantalla
+   por un mes. Va como hito, con la pantalla en el nombre para que
+   la lectura de la semana la conserve.
+   ------------------------------------------------------------ */
+const PANTALLAS_CON_PREGUNTA = /^\/(agenda|anatomo|catedras|donde-curso|espacios|estudiemos|glosario|ingreso|llegar|primeros-pasos|salud-mental|tramites|trayecto)\//;
+const LLAVE_SIRVIO = 'bolivar-sirvio';
+
+function leerSirvio(){
+  try { return JSON.parse(localStorage.getItem(LLAVE_SIRVIO)) || {}; }
+  catch(e){ return {}; }
+}
+
+function htmlTeSirvio(){
+  const p = location.pathname.replace(/index\.html$/, '');
+  if (!PANTALLAS_CON_PREGUNTA.test(p)) return '';
+  if (Date.now() - (leerSirvio()[p] || 0) < 30 * 864e5) return '';
+  return `<div class="te-sirvio" role="group" aria-labelledby="te-sirvio-pregunta">
+      <p id="te-sirvio-pregunta" role="status">¿Te sirvió lo que encontraste?</p>
+      <button type="button" class="chip" data-sirvio="sí">Sí</button>
+      <button type="button" class="chip" data-sirvio="no">No</button>
+    </div>`;
+}
+
+document.addEventListener('click', function(ev){
+  const b = ev.target.closest && ev.target.closest('[data-sirvio]');
+  if (!b) return;
+  const caja = b.closest('.te-sirvio');
+  const p = location.pathname.replace(/index\.html$/, '');
+  anotarHito('sirvió ' + b.dataset.sirvio + ' ' + p);
+  try {
+    const g = leerSirvio(); g[p] = Date.now();
+    localStorage.setItem(LLAVE_SIRVIO, JSON.stringify(g));
+  } catch(e){}
+  caja.querySelectorAll('button').forEach(x => x.remove());
+  const texto = caja.querySelector('p');
+  texto.textContent = b.dataset.sirvio === 'sí' ? '¡Gracias!' : 'Gracias. ';
+  if (b.dataset.sirvio === 'no'){
+    const a = document.createElement('a');
+    a.href = RAIZ + 'decilo/';
+    a.textContent = 'Contanos qué faltaba';
+    texto.append(a);
+  }
+});
+
 /* De que link vino. Es un dato del LINK, no de la persona: lo pone
    la campaña en la direccion (`?de=historia-carreras`) y sirve para
    saber que publicacion funciono. Se limpia a mano porque va
@@ -271,8 +361,12 @@ function anotarBusqueda(termino){
      de ser util a ser el problema. */
   let cuantos = 0;
   const yaVistos = {};
+  /* Lo que no es de la app: errores sin nombre de un guion ajeno y
+     los que inyectan los navegadores de adentro de Instagram o
+     Firefox. Se descartan para que «errores» sea lo nuestro. */
+  const AJENOS = /^Script error\.?$|Java object is gone|navigation_performance_logger|__firefox__/;
   function anotarError(texto){
-    if (cuantos >= 3) return;
+    if (cuantos >= 3 || AJENOS.test(texto)) return;
     const t = String(texto || '').slice(0, 300);
     if (!t || yaVistos[t]) return;
     yaVistos[t] = true; cuantos++;
@@ -317,6 +411,7 @@ function anotarBusqueda(termino){
      visitas de la misma persona, y por eso vale doble. */
   function contarVisita(){
     anotar('visita', deDondeVino());
+    contarTelefono();
     try { if (yaEstaInstalada()) anotarHito('volvió instalada'); } catch(e){}
   }
   function programarVisita(){ setTimeout(contarVisita, 2500); }
@@ -1965,7 +2060,7 @@ function pintarAvisanos(){
    tinta y la misma trama con las que abre, y lo primero que se lee al
    final es lo único que le pedimos a alguien: que avise si algo falta. */
 function htmlPie(){
-  return `<footer class="banda tinta cierre">
+  return htmlTeSirvio() + `<footer class="banda tinta cierre">
       <div class="envoltura">
         <p class="ceja-lectura">La Bolívar con vos</p>
         <p class="cierre-pedido">Esta app la hacemos entre nosotras y nosotros.

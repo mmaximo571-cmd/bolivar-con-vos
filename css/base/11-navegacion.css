@@ -260,3 +260,10 @@
 }
 
 .banda.tinta .red-pendiente{color:var(--sobre-negro);opacity:.7}
+
+/* «¿Te sirvió?», arriba de la banda de cierre (htmlPie en app.js). */
+.te-sirvio{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+  padding:24px 20px;text-align:center;
+}
+.te-sirvio p{margin:0;font-weight:700}
