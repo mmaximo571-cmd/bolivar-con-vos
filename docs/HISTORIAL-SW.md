@@ -677,4 +677,8 @@ todo una entrada con el número, la fecha y el porqué.
    pregunta «¿Te sirvió?» y deja de anotar errores ajenos, y
    `11-navegacion.css` suma el estilo de la pregunta. Los dos están en
    el armazón. */
+
+  v120 (30/12/2026): La Previa (`previa/`). Sus guiones van primero a la
+  red, como los del inicio, para que una pregunta corregida salga al
+  momento; y cambian `inicio/ingreso.js` y el panel.
 ```

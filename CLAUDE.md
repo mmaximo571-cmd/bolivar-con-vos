@@ -50,7 +50,7 @@ se partieron el inicio y el panel (28/12/2026).
 |---|---|---|
 | `css/tokens.css` (310 líneas) | colores, tipografías, redondeos, sombras, modo oscuro | **cualquier cambio de aspecto de toda la app empieza y termina acá** |
 | `css/base/01..12-*.css` | lo que usan todas, partido en doce componentes (ver abajo) | cuando la regla es de un componente compartido |
-| `css/pantallas/*.css` | lo que usa **una sola** pantalla: `carrera`, `inicio`, `estudiemos`, `consejo`, `trayecto`, `anatomo`, `anatomo-3d` (todas sus clases empiezan con `v3d-`), `tramites`, `salud-mental`, `cartografias` (todas sus clases empiezan con `carto-`), `materia` (todas sus clases empiezan con `mat-`). Excepción: `tramites.css` la carga también Salud mental, entera y a propósito (usa sus acordeones). Otra: `feriazo.css` la cargan `feriazo/`, `feriazo/sumar/` y `cargar/` (por la tarjeta que se ve al revisar); todas sus clases empiezan con `fz-` | cuando el cambio es de esa pantalla; si es de `tramites.css`, mirar también Salud mental |
+| `css/pantallas/*.css` | lo que usa **una sola** pantalla: `carrera`, `inicio`, `estudiemos`, `consejo`, `trayecto`, `anatomo`, `anatomo-3d` (todas sus clases empiezan con `v3d-`), `tramites`, `salud-mental`, `cartografias` (todas sus clases empiezan con `carto-`), `materia` (todas sus clases empiezan con `mat-`). Excepción: `tramites.css` la carga también Salud mental, entera y a propósito (usa sus acordeones). Otra: `feriazo.css` la cargan `feriazo/`, `feriazo/sumar/` y `cargar/` (por la tarjeta que se ve al revisar); todas sus clases empiezan con `fz-`. `previa.css` es de La Previa (clases `pv-`) | cuando el cambio es de esa pantalla; si es de `tramites.css`, mirar también Salud mental |
 | `estilos-rediseno.css` | el rediseño de las tarjetas; **carga último, así que en las tarjetas manda este** | ojo: si una regla de tarjeta no hace efecto, está pisada desde acá |
 
 La regla del reparto: una clase que usa más de una pantalla, o que
@@ -158,6 +158,10 @@ espacios, glosario, quienes, fichas), va al final de
   pantallas. `referencias.js` lo carga también el **panel** (la sección
   «Cartografías», donde el equipo revisa lo que se pide publicar). No va
   al armazón.
+- `previa/` — La Previa, el juego para ingresantes (30/12/2026):
+  `preguntas.js` (se edita a mano; lo lee también el panel) y
+  `previa.js`. Premio y contadores en `sql/tabla-previa.sql`. `sw.js`
+  los pide primero a la red. No van al armazón.
 - `config.js`, `iconos.js`, `lectura.js`, `movimiento.js`,
   `fondo-red.js` — piezas chicas, cada una de una cosa.
 - `lib/datos.js` es el cliente chico de Supabase, el que usa la

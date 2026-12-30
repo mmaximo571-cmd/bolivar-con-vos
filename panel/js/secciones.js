@@ -69,6 +69,10 @@ const SECCIONES_PANEL = [
     que:'Quienes empiezan en 2027 y dejaron su WhatsApp para entrar al grupo de su carrera. Se marcan a medida que se suman.',
     enlace:'../ingreso/#grupo', donde:'Ingreso 2027' },
 
+  { p:'previa', grupo:'agrupacion', emoji:'🎲', nombre:'La Previa',
+    que:'El juego de ingresantes: cuánto se juega, qué preguntas se fallan, los cupones y el interruptor del premio.',
+    enlace:'../previa/', donde:'La Previa' },
+
   { p:'instagram', grupo:'agrupacion', emoji:'📸', nombre:'Instagram',
     que:'Los posteos que se muestran en la portada. Se cargan a mano: la agrupación elige cuál va.',
     enlace:'../', donde:'la portada' },

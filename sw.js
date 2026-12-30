@@ -21,7 +21,7 @@
    lista, porque acá abajo se sirve lo guardado antes que la red.
    Por qué subió cada número (v4 en adelante): `docs/HISTORIAL-SW.md`.
    Al subirlo, anotar ahí el número, la fecha y el porqué. */
-const VERSION = 'bolivar-v119';
+const VERSION = 'bolivar-v120';
 const ARMAZON = VERSION + '-armazon';
 const PAGINAS = VERSION + '-paginas';
 
@@ -282,6 +282,7 @@ self.addEventListener('fetch', evento => {
      esperando a la red. Cortar ahí dejaba arsenal.js sin correr y la
      pantalla en «Cargando el Arsenal…» para siempre. El 504 queda solo
      para cuando la red falla de verdad y no hay copia. */
+  /* La Previa (v120) va igual: sus preguntas se editan a mano. */
   /* LOS GUIONES DEL INICIO Y DEL PANEL (v118) van igual que el Arsenal.
      Hasta la v117 estaban escritos adentro de la pantalla, así que
      llegaban siempre de la red junto con ella. Partidos en archivos, si
@@ -290,6 +291,7 @@ self.addEventListener('fetch', evento => {
   if (pedido.mode !== 'navigate' && (
       url.pathname.indexOf('/estudiemos/arsenal/') === 0 ||
       url.pathname.indexOf('/inicio/') === 0 ||
+      url.pathname.indexOf('/previa/') === 0 ||
       url.pathname.indexOf('/panel/js/') === 0)){
     evento.respondWith((async () => {
       const red = fetch(pedido).then(r => {
