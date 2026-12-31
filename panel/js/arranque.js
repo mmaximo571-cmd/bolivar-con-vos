@@ -192,7 +192,7 @@
        categorias:vistaCategorias, catedras:vistaCatedras, riesgo:vistaRiesgo,
        cartografias:vistaCartografias,
        instagram:vistaInstagram, buzon:vistaBuzon, congreso:vistaCongreso,
-       ingresantes:vistaIngresantes }[actual])())
+       ingresantes:vistaIngresantes, previa:vistaPrevia }[actual])())
       /* SI LA VISTA SE CAE, QUE LO DIGA.
          Cuando una vista se rompe a mitad de camino —un archivo que no
          cargó, una tabla que no está— la promesa quedaba rechazada en

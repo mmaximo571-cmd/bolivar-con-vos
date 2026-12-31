@@ -105,9 +105,9 @@ function etapasDeIngreso(){
         { id:'llegar', aMano:true, url:'llegar/',
           titulo:'Fijate cómo llegar a la facu',
           texto:'Qué micro tomar desde la estación, la terminal o el centro.' },
-        { id:'glosario', aMano:true, url:'glosario/',
+        { id:'glosario', aMano:true, url:'previa/',
           titulo:'Aprendé las palabras de la facu',
-          texto:'Cursada, final, promoción, correlativa: qué quiere decir cada una.' }
+          texto:'Jugá La Previa: diez preguntas sobre cursada, final, promoción y correlativa.' }
       ] },
     { id:'marzo', hasta: FIN_MODO_INGRESO, cuando:'Marzo y abril',
       nombre:'Empiezan las clases',
