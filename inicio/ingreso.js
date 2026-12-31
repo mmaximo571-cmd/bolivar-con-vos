@@ -53,8 +53,8 @@ function etapasDeIngreso(){
                  : `Faltan ${d} días para que cierre la inscripción.`,
       pasos: [
         enElGrupo
-          ? { id:'grupo', hecho:true, url:'ingreso/#grupo', titulo:'Ya estás en el grupo de ingresantes',
-              texto:'Alguien de la agrupación te va a escribir por WhatsApp para sumarte.' }
+          ? { id:'grupo', hecho:true, url:'ingreso/#grupo', titulo:'Ya abriste el grupo de ingresantes',
+              texto:'Si no llegaste a entrar, el botón sigue en Ingreso 2027.' }
           : { id:'grupo', hecho:false, url:'ingreso/#grupo', titulo:'Sumate al grupo de ingresantes',
               texto:'Un grupo de WhatsApp por carrera, para conocer gente antes de empezar.' },
         { id:'papeles', hecho: subir >= 4, url:'ingreso/#papeles', detalle: subir + ' de 4',
