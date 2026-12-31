@@ -1,17 +1,17 @@
-# Graph Report - bolivar-con-vos  (2026-12-28)
+# Graph Report - pr29  (2026-12-31)
 
 ## Corpus Check
-- 188 files · ~449,281 words
+- 193 files · ~454,730 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .geojson 4, .bin 3)
+- Unclassified: 14 file(s) not represented in the graph (top: (none) 6, .geojson 4, .bin 3)
 
 ## Summary
-- 1674 nodes · 2638 edges · 173 communities (116 shown, 57 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 126 edges (avg confidence: 0.85)
+- 1710 nodes · 2717 edges · 176 communities (116 shown, 60 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.85)
 - Token cost: 349,538 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ccac322e`
+- Built from commit: `aa577220`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -118,11 +118,11 @@
 - mis-parciales/mis-parciales.js
 - lib/mis-parciales.js
 - montar
-- calendario.js
+- previa/previa.js
 - pruebas
 - prenderAvisos
 - empezarRecorrido
-- public.guardar_semana
+- tabla-ingresantes.sql
 - anotar
 - Prompts para las sesiones hacia las elecciones (24/9 al 6/11)
 - cuandoEnBandeja
@@ -132,7 +132,7 @@
 - leer.js
 - referencias.js
 - buscar (buscador de trámites, FAQ y cátedras)
-- semana.js
+- calendario.js
 - buscador.js
 - programas.js
 - estatico.mjs
@@ -142,7 +142,7 @@
 - apertura.js
 - dibujar
 - base-de-mentira.mjs
-- materias.js
+- calendario.mjs
 - fotos-quienes.js
 - ingreso.js
 - js/congreso.js
@@ -156,7 +156,7 @@
 - utilidades.js
 - pintarInstagram
 - secciones.js
-- calendario.mjs
+- tabla-previa.sql
 - vistaAvisanos
 - vistaCatedras
 - categorias-materiales.js
@@ -166,17 +166,19 @@
 - vistaAgenda
 - js/estado.js
 - vistaRegistro
+- semana.js
+- materias.js
+- public.guardar_semana
 - scripts
-- pintarTema
 - elegirCarrera
 
 ## God Nodes (most connected - your core abstractions)
-1. `dibujar()` - 20 edges
+1. `dibujar()` - 21 edges
 2. `pintarNav()` - 20 edges
 3. `Pantalla Mi año (carrera)` - 19 edges
 4. `Pantalla Inicio` - 17 edges
-5. `public.guardar_semana()` - 15 edges
-6. `abrir()` - 15 edges
+5. `abrir()` - 15 edges
+6. `public.guardar_semana()` - 15 edges
 7. `pintar()` - 14 edges
 8. `elegir()` - 13 edges
 9. `actualizar()` - 12 edges
@@ -206,7 +208,7 @@
 - **Pantallas que muestran publicaciones de la agenda** — tabla_publicaciones, index_proximodelaagenda, index_calendario_mes, agenda_index_traer, agenda_index_detalle_publicacion, carrera_index_vistanueva [INFERRED 0.85]
 - **El Panel edita el contenido que leen las pantallas públicas** — panel_index, tramites_index, quienes_index, consejo_index, anatomo_index, catedras_index, estudiemos_index [INFERRED 0.95]
 
-## Communities (173 total, 57 thin omitted)
+## Communities (176 total, 60 thin omitted)
 
 ### Community 0 - "La carrera se elige una vez (bolivar-carrera-v2)"
 Cohesion: 0.14
@@ -226,7 +228,7 @@ Nodes (16): anotarBusqueda(), errorEnCastellano(), explicarError(), mostrarError
 
 ### Community 4 - "app.js"
 Cohesion: 0.06
-Nodes (28): avisarMostrandoGuardado(), avisarNoSePudoActualizar(), AVISOS_POR_DEFECTO, cajaDelAviso(), CARRERAS_APP, cuentaGuardada(), desdeCuando(), DIAS_BANDEJA (+20 more)
+Nodes (31): aplicarTema(), avisarMostrandoGuardado(), avisarNoSePudoActualizar(), AVISOS_POR_DEFECTO, cajaDelAviso(), CARRERAS_APP, cuentaGuardada(), desdeCuando() (+23 more)
 
 ### Community 5 - "avisanos.js"
 Cohesion: 0.21
@@ -249,8 +251,8 @@ Cohesion: 0.09
 Nodes (21): background_color, description, display, icons, id, lang, name, orientation (+13 more)
 
 ### Community 10 - "carreraActual"
-Cohesion: 0.33
-Nodes (6): carreraActual(), carreraElegidaApp(), esParaMiCarrera(), leerCarreraGuardada(), carreraDeLaPersona, esDeOtraCarrera (filtra materiales por plan)
+Cohesion: 0.20
+Nodes (10): carreraActual(), carreraElegidaApp(), esParaMiCarrera(), leerCarreraGuardada(), carreraDeLaPersona, esDeOtraCarrera (filtra materiales por plan), elegirRecomendados(), GRUPOS_LME (+2 more)
 
 ### Community 11 - "arsenal.js"
 Cohesion: 0.18
@@ -261,16 +263,16 @@ Cohesion: 0.07
 Nodes (35): 1. De dónde viene el contenido, 2. El nombre, 3. Camino A · Ficha de texto (a y b), 4. Camino C · Ficha con diseño propio (Claude Design), 5. Registrar, 6. Probar, 7. Cerrar, Hacer una ficha de Estudiemos (+27 more)
 
 ### Community 13 - "htmlNovedades"
-Cohesion: 0.18
-Nodes (15): abrir(), armarBandeja(), arrancar(), avisoLeido(), cuentaParaLaCampana(), guardarLeidas(), htmlNovedades(), itemDeBandeja() (+7 more)
+Cohesion: 0.15
+Nodes (18): abrir(), alarmaDeMesa(), armarBandeja(), arrancar(), avisoLeido(), cuentaParaLaCampana(), guardarLeidas(), hoyISO() (+10 more)
 
 ### Community 14 - "Las propuestas"
 Cohesion: 0.17
 Nodes (11): 1. Carga fácil de paros y grupos de estudio, 2. Anotarse a un grupo de estudio, 3. Calendario y avisos: que se revisen todos los días, 4. Época de parciales en Estudiemos, 5. Cartografía social del Gran La Plata, Cómo se anota, Descartadas, Las propuestas (+3 more)
 
 ### Community 15 - "pintarNav"
-Cohesion: 0.17
-Nodes (18): alarmaDeMesa(), esc(), escMulti(), hoyISO(), htmlEnlacesNav(), idDeLaAlertaVisible(), marcarModoIngreso(), marcarTitulos() (+10 more)
+Cohesion: 0.20
+Nodes (15): esc(), escMulti(), htmlEnlacesNav(), marcarModoIngreso(), marcarTitulos(), modoIngreso(), modoIngresoVigente(), pintarAlertaMesa() (+7 more)
 
 ### Community 16 - "ficha.js"
 Cohesion: 0.38
@@ -294,7 +296,7 @@ Nodes (21): archivoICS(), bajarICS(), detalleDelEvento(), doblarRenglon(), escap
 
 ### Community 21 - "riesgo.js"
 Cohesion: 0.07
-Nodes (44): abrir(), aFila(), armarCapaBase(), armarMapa(), base(), bloquearDetras(), cambiarEstadoBase(), cargarBase() (+36 more)
+Nodes (45): apagar(), abrir(), aFila(), armarCapaBase(), armarMapa(), base(), bloquearDetras(), cambiarEstadoBase() (+37 more)
 
 ### Community 22 - "PROMPT-FONOTECA.md"
 Cohesion: 0.12
@@ -329,8 +331,8 @@ Cohesion: 0.67
 Nodes (3): vistaAvisanos (contactos y consultas), Tabla Supabase consultas, Tabla Supabase contactos
 
 ### Community 31 - "fondo-red.js"
-Cohesion: 0.19
-Nodes (14): apagar(), armarTodo(), arrancar(), bucle(), Capa(), deLienzo(), esDeNoche(), marcarMedicion() (+6 more)
+Cohesion: 0.20
+Nodes (13): armarTodo(), arrancar(), bucle(), Capa(), deLienzo(), esDeNoche(), marcarMedicion(), nuevoLienzo() (+5 more)
 
 ### Community 35 - "El Trayecto Optativo: qué tiene que decir la pantalla"
 Cohesion: 0.29
@@ -417,8 +419,8 @@ Cohesion: 0.52
 Nodes (6): aBlob(), compartir(), dibujar(), esperarLaFuente(), tamanoQueEntra(), tramaDePuntos()
 
 ### Community 74 - "tabla-feriazo.sql"
-Cohesion: 0.24
-Nodes (12): al_sumar_feriazo, al_sumar_feriazo_producto, al_tocar_feriazo, feriazo_instagram_unico, feriazo_por_dueno, feriazo_productos_por_emprendimiento, public.feriazo, public.feriazo_productos (+4 more)
+Cohesion: 0.28
+Nodes (11): al_sumar_feriazo, al_sumar_feriazo_producto, al_tocar_feriazo, feriazo_instagram_unico, feriazo_por_dueno, feriazo_productos_por_emprendimiento, public.feriazo, public.feriazo_productos (+3 more)
 
 ### Community 76 - "pomodoro.js"
 Cohesion: 0.21
@@ -488,9 +490,9 @@ Nodes (11): claveMateria(), cuantoFaltaParcial(), DIAS_PARCIAL, diasHastaParcial
 Cohesion: 0.33
 Nodes (8): aplicar(), guardar(), montar(), abrir(), cerrar(), pintarTira(), prenderMarcador(), pedirLetra()
 
-### Community 117 - "calendario.js"
-Cohesion: 0.29
-Nodes (12): armarCalendario(), CARRERAS, doblar(), escapar(), evento(), eventosDe(), leerHora(), marcaUTC() (+4 more)
+### Community 117 - "previa/previa.js"
+Cohesion: 0.31
+Nodes (16): armarEquipo(), armarRonda(), confirmarUso(), contar(), dibujarCupon(), empezarSolo(), ganar(), jugarEnRonda() (+8 more)
 
 ### Community 118 - "pruebas"
 Cohesion: 0.10
@@ -503,10 +505,6 @@ Nodes (9): apagarAvisos(), clavePublicaEnBytes(), guardarElTimbre(), guardarGust
 ### Community 120 - "empezarRecorrido"
 Cohesion: 0.36
 Nodes (10): empezarRecorrido(), ir(), pintar(), teclas(), terminar(), ubicar(), __recorridoBuscar(), RECORRIDOS (+2 more)
-
-### Community 121 - "public.guardar_semana"
-Cohesion: 0.24
-Nodes (4): public.anotar_ingresante(), public.ingresantes, public.guardar_semana(), public.numeros_semana
 
 ### Community 122 - "anotar"
 Cohesion: 0.20
@@ -540,13 +538,13 @@ Nodes (8): campos(), esc(), leer(), linea(), maquinas(), noEsta(), pintar(), pre
 Cohesion: 0.67
 Nodes (3): buscar (buscador de trámites, FAQ y cátedras), pedirCatedras, Tabla Supabase tramites
 
-### Community 134 - "semana.js"
-Cohesion: 0.33
-Nodes (7): elegirCarrera(), elegirMaterias(), elegirVerano(), emergente(), pintar(), semana(), semanaVerano()
+### Community 134 - "calendario.js"
+Cohesion: 0.29
+Nodes (12): armarCalendario(), CARRERAS, doblar(), escapar(), evento(), eventosDe(), leerHora(), marcaUTC() (+4 more)
 
 ### Community 135 - "buscador.js"
-Cohesion: 0.11
-Nodes (18): buscar(), entrada, GLOSARIO, listaRes, PALABRAS_DE_PANTALLA, pedirCatedras(), pedirFichas(), pedirMaterias() (+10 more)
+Cohesion: 0.15
+Nodes (14): buscar(), entrada, GLOSARIO, listaRes, PALABRAS_DE_PANTALLA, pedirCatedras(), pedirFichas(), pedirMaterias() (+6 more)
 
 ### Community 136 - "programas.js"
 Cohesion: 0.26
@@ -573,16 +571,16 @@ Cohesion: 0.29
 Nodes (10): apertura(), CUE, escala(), escalaActual(), pintarCuadro(), suaveAmbos(), suaveCuad(), suaveFinal() (+2 more)
 
 ### Community 142 - "dibujar"
-Cohesion: 0.27
-Nodes (7): abrirIndice(), acomodarIndice(), dibujar(), pintarCabeza(), vistaBuzon(), vistaCartografias(), vistaRiesgo()
+Cohesion: 0.21
+Nodes (8): abrirIndice(), acomodarIndice(), dibujar(), pintarCabeza(), vistaBuzon(), vistaPrevia(), vistaCartografias(), vistaRiesgo()
 
 ### Community 143 - "base-de-mentira.mjs"
 Cohesion: 0.18
 Nodes (13): entrarComoEquipo(), preparar(), SITIO, TABLAS, TIPOS, USUARIO, AFUERA, archivos() (+5 more)
 
-### Community 144 - "materias.js"
-Cohesion: 0.32
-Nodes (5): cargarPlanes(), materiaDeNombre(), palabrasDeMateria(), PLANES_DE_MATERIAS, todasLasMaterias()
+### Community 144 - "calendario.mjs"
+Cohesion: 0.29
+Nodes (5): calendario, hoy, pedir(), publicaciones, texto
 
 ### Community 145 - "fotos-quienes.js"
 Cohesion: 0.33
@@ -632,9 +630,9 @@ Nodes (3): enlace(), nulo(), val()
 Cohesion: 0.40
 Nodes (4): grupoDe(), GRUPOS, seccion(), SECCIONES_PANEL
 
-### Community 158 - "calendario.mjs"
-Cohesion: 0.29
-Nodes (5): calendario, hoy, pedir(), publicaciones, texto
+### Community 158 - "tabla-previa.sql"
+Cohesion: 0.22
+Nodes (11): public.guardar_semanas(), previa_cupones_creado_idx, public.previa_anotar(), public.previa_config, public.previa_cupon_json(), public.previa_cupones, public.previa_ganar(), public.previa_mi_cupon() (+3 more)
 
 ### Community 159 - "vistaAvisanos"
 Cohesion: 0.50
@@ -664,33 +662,37 @@ Nodes (3): CARRERAS_INGRESO, filtroIngreso, vistaIngresantes()
 Cohesion: 0.83
 Nodes (3): resumenDeVotos(), telefonosPorSemana(), vistaRegistro()
 
-### Community 170 - "scripts"
+### Community 170 - "semana.js"
+Cohesion: 0.33
+Nodes (7): elegirCarrera(), elegirMaterias(), elegirVerano(), emergente(), pintar(), semana(), semanaVerano()
+
+### Community 171 - "materias.js"
+Cohesion: 0.32
+Nodes (5): cargarPlanes(), materiaDeNombre(), palabrasDeMateria(), PLANES_DE_MATERIAS, todasLasMaterias()
+
+### Community 174 - "scripts"
 Cohesion: 0.40
 Nodes (5): scripts, calendario, estatico, pantallas, todo
 
-### Community 171 - "pintarTema"
-Cohesion: 0.67
-Nodes (3): aplicarTema(), pintarTema(), temaGuardado()
-
 ## Knowledge Gaps
 - **54 isolated node(s):** `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)`, `Estudiemos: material de los grupos de estudio`, `Vista plan (Mi año)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 554 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 556 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Pantalla Fonoteca (práctica de audiogramas)` connect `Pantalla El Consejo Directivo` to `pintarNav`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **Are the 18 inferred relationships involving `dibujar()` (e.g. with `vistaAgenda()` and `vistaAvisanos()`) actually correct?**
-  _`dibujar()` has 18 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Are the 19 inferred relationships involving `dibujar()` (e.g. with `vistaAgenda()` and `vistaAvisanos()`) actually correct?**
+  _`dibujar()` has 19 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)` to the rest of the system?**
   _54 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `La carrera se elige una vez (bolivar-carrera-v2)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Why does `Fonoteca oculta en Estudiemos (oculta:true, v71)` connect `Pantalla El Consejo Directivo` to `estudiemos/portada.js`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `abrir()` (e.g. with `geometriaUsable()` and `estado()`) actually correct?**
+  _`abrir()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Pantalla Info útil (trámites y FAQ)` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `pintarNav()` connect `pintarNav` to `Pantalla Mi año (carrera)`, `Pantalla Info útil (trámites y FAQ)`, `app.js`, `carreraActual`, `Pantalla El Consejo Directivo`, `anotar`, `pintarAvisanos`, `pintarTema`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
