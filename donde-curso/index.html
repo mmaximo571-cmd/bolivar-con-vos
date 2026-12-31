@@ -138,12 +138,9 @@
      categoría 8 apuntan acá) pero es una pantalla propia: el botón
      «Dónde curso» del inicio trae directo.
 
-     LOS DATOS SON `horarios.csv`, en esta misma carpeta, tal cual lo
-     entregaron para el ciclo lectivo 2026 (una fila por clase: carrera,
-     año, código, materia, docente, tipo, día, hora de inicio y de fin,
-     aula). Para actualizar las aulas se reemplaza ese archivo con las
-     mismas columnas y en el mismo orden: esta pantalla no tiene nada
-     escrito a mano. Un «-» quiere decir que el dato no está.
+     LOS DATOS los carga el equipo en el panel (sección Materias) y los
+     trae `lib/horarios.js`, con `horarios.csv` de respaldo. Esta
+     pantalla no tiene nada escrito a mano.
 
      LO GUARDADO VIVE EN EL TELÉFONO (`bolivar-donde-curso`), no en la
      cuenta: así sirve sin registrarse, y la mudanza de dominio se lo
@@ -200,7 +197,7 @@
       </div>
 
       <p class="dc-mas">
-        Horarios del ciclo lectivo 2026. Las aulas pueden cambiar durante el
+        <span id="ciclo">Horarios del ciclo lectivo 2026.</span> Las aulas pueden cambiar durante el
         cuatrimestre: ante la duda, confirmá en la cartelera de la facu.
         <br><a href="../tramites/?categoria=8">Más sobre dónde curso en Info útil</a>
       </p>
@@ -221,6 +218,7 @@
 <script src="../app.js"></script>
 <script src="../fondo-red.js"></script>
 <script src="../lectura.js"></script>
+<script src="../lib/horarios.js"></script>
 <script>
 (async function dondeCurso(){
   document.getElementById('cabecera').innerHTML = htmlCabecera();
@@ -264,41 +262,16 @@
      tienen, ni la posición en el archivo porque cambia al reemplazarlo. */
   const claveDe = c => [c.carrera, c.materia, c.tipo, c.dia, c.ini].map(normalizar).join('|');
 
-  /* ---------- El archivo ---------- */
-  /* Comillas dobles, comas adentro de comillas y "" como comilla: lo
-     que trae un CSV exportado de una planilla. */
-  function leerCSV(texto){
-    const filas = []; let fila = [], campo = '', entre = false;
-    texto = texto.replace(/^﻿/, '');
-    for (let i = 0; i < texto.length; i++){
-      const ch = texto[i];
-      if (entre){
-        if (ch === '"' && texto[i+1] === '"'){ campo += '"'; i++; }
-        else if (ch === '"') entre = false;
-        else campo += ch;
-      } else if (ch === '"') entre = true;
-      else if (ch === ',') { fila.push(campo); campo = ''; }
-      else if (ch === '\n' || ch === '\r'){
-        if (ch === '\r' && texto[i+1] === '\n') i++;
-        fila.push(campo); filas.push(fila); fila = []; campo = '';
-      } else campo += ch;
-    }
-    if (campo || fila.length){ fila.push(campo); filas.push(fila); }
-    return filas.filter(f => f.some(x => x.trim()));
-  }
-  const dato = v => { v = (v || '').trim(); return v === '-' ? '' : v; };
-
+  /* ---------- Los horarios ---------- */
   let clases = [];
   const resultados = document.getElementById('resultados');
   try {
-    const r = await fetch('horarios.csv');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const filas = leerCSV(await r.text()).slice(1);
-    clases = filas.map(f => ({
-      carrera: dato(f[0]), anio: dato(f[1]), codigo: dato(f[2]),
-      materia: dato(f[3]), docente: dato(f[4]), tipo: dato(f[5]),
-      dia: dato(f[6]), ini: dato(f[7]), fin: dato(f[8]), aula: dato(f[9])
-    })).filter(c => c.materia && c.dia);
+    /* Acá la carrera va con el nombre largo de la planilla: es parte de
+       la clave de lo que la gente ya tiene guardado en el teléfono. */
+    clases = (await traerHorarios(db, '../')).map(c => Object.assign(c, {
+      carrera: CARRERAS_PLANILLA[c.carrera] || c.carrera, codigo: c.cod }));
+    if (clases.length) document.getElementById('ciclo').textContent =
+      `Horarios del ciclo lectivo ${Math.max(...clases.map(c => c.ciclo || 0))}.`;
   } catch(e){
     resultados.innerHTML = `<div class="vacio">
       <span class="vacio-titulo">No pudimos traer los horarios</span>

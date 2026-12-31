@@ -131,6 +131,11 @@ espacios, glosario, quienes, fichas), va al final de
   suma las opciones (filtros, semana, la lista).
 - `lib/tarjeta-avisos.js` — `pintarAvisos()`. Después de `app.js`, solo
   en `mi/`.
+- `lib/horarios.js` — de dónde salen los horarios (28/12/2026):
+  `traerHorarios(db, raiz)` lee la tabla `horarios`, que carga el equipo
+  en el panel (sección «Materias»), y si está vacía usa
+  `donde-curso/horarios.csv`. Después de `config.js`; lo cargan Dónde
+  curso, `materia/` y el panel. No va al armazón.
 - `lib/materias.js` — una materia es carrera + código de
   `carrera/plan*.js`: la lista de todas, `urlMateria()` y el
   emparejado por nombre. Después de `app.js`, en `materia/`, el inicio,
