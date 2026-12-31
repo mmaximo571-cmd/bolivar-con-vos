@@ -3,8 +3,10 @@
 /* ============================================================
    INGRESANTES 2027  ·  quién quiere entrar al grupo de WhatsApp
 
-   Lo que dejan en `ingreso/#grupo` (sql/tabla-ingresantes.sql). Lo
-   que hace falta para sumar a alguien: abrir el chat con un toque,
+   Desde el 31/12/2026 `ingreso/#grupo` no pide datos: muestra el link
+   del grupo, que se carga acá (sql/tabla-grupos.sql). La lista es la de
+   quienes completaron el formulario de antes
+   (sql/tabla-ingresantes.sql). Lo que hace falta para sumar a alguien: abrir el chat con un toque,
    copiar los números de una carrera de una vez (WhatsApp deja pegar
    varios al crear el grupo) y marcar a quién ya se sumó, así dos
    compañeras no le escriben dos veces a la misma persona.
@@ -30,6 +32,9 @@ async function vistaIngresantes(){
     return;
   }
   const todos = data || [];
+  const grupos = await db.from('grupos_whatsapp').select('*');
+  const links = {};
+  (grupos.data || []).forEach(g => { links[g.carrera] = g.link; });
   const deCarrera = k => todos.filter(x => x.carrera === k);
   const lista = todos.filter(x =>
     (filtroIngreso.carrera === 'todas' || x.carrera === filtroIngreso.carrera)
@@ -50,7 +55,20 @@ async function vistaIngresantes(){
     .map(l => `${esc(l.nombre)} (${l.n})`).join(' · ');
 
   const saludo = x => encodeURIComponent('¡Hola ' + x.nombre + '! Te escribo de La Bolívar: '
-    + 'te anotaste en la app para el grupo de ingresantes 2027. Te paso el link: ');
+    + 'te anotaste en la app para el grupo de ingresantes 2027. Te paso el link: ' + (links[x.carrera] || ''));
+
+  const cajaLinks = grupos.error
+    ? `<div class="aviso">Para que entren al grupo apenas se anotan, hay que correr
+         <b>sql/tabla-grupos.sql</b> en el SQL Editor de Supabase. Es una sola vez.</div>`
+    : `<form id="links-grupos" style="margin:10px 0 18px">
+         <p class="letra-chica">El link de invitación de cada grupo. Es el botón que abre
+           Ingreso 2027. Vacío: se pide que escriban por Instagram.</p>
+         ${Object.keys(CARRERAS_INGRESO).map(k => `
+           <div class="campo"><label for="link-${k}">${esc(CARRERAS_INGRESO[k])}</label>
+             <input id="link-${k}" name="${k}" type="url" inputmode="url" autocomplete="off"
+               placeholder="https://chat.whatsapp.com/…" value="${esc(links[k] || '')}"></div>`).join('')}
+         <button class="mini" type="submit">Guardar los links</button>
+       </form>`;
 
   zona.innerHTML = `
       <h3 class="titulo-pantalla" style="font-size:22px;margin-top:0">INGRESANTES 2027</h3>
@@ -58,6 +76,7 @@ async function vistaIngresantes(){
         (${todos.filter(x => x.en_el_grupo).length} ya en el grupo).
         ${Object.keys(CARRERAS_INGRESO).map(k => `${CARRERAS_INGRESO[k]}: <b>${deCarrera(k).length}</b>`).join(' · ')}</p>
       ${lejos.length ? `<p class="letra-chica">No son de La Plata: <b>${lejos.length}</b>. ${lugares}</p>` : ''}
+      ${cajaLinks}
 
       <div class="chips" role="group" aria-label="Filtrar por carrera" style="margin-top:6px">
         ${['todas'].concat(Object.keys(CARRERAS_INGRESO)).map(k => `
@@ -85,7 +104,7 @@ async function vistaIngresantes(){
             <button class="mini" data-borrar-ing="${x.id}">Borrar</button>
           </div>
         </div>`).join('')
-    : `<div class="vacio">${todos.length ? 'Nadie con ese filtro.' : 'Todavía no se anotó nadie. El formulario está en Ingreso 2027.'}</div>`}
+    : `<div class="vacio">${todos.length ? 'Nadie con ese filtro.' : 'Todavía no se anotó nadie. El formulario de antes ya no está: ahora entran directo desde Ingreso 2027.'}</div>`}
 
       ${todos.length ? `
         <h3 class="titulo-pantalla" style="font-size:18px;margin-top:26px">BORRAR TODA LA LISTA</h3>
@@ -93,6 +112,29 @@ async function vistaIngresantes(){
         <button class="mini" id="borrar-todos">Borrar a les ${todos.length}</button>` : ''}`;
 
   const msj = t => { document.getElementById('msj-ingresantes').innerHTML = t; };
+
+  const formLinks = document.getElementById('links-grupos');
+  if (formLinks) formLinks.onsubmit = async ev => {
+    ev.preventDefault();
+    const boton = formLinks.querySelector('button');
+    boton.disabled = true;
+    const poner = [], sacar = [];
+    Object.keys(CARRERAS_INGRESO).forEach(k => {
+      const link = formLinks.elements[k].value.trim();
+      if (link) poner.push({ carrera:k, link, actualizado_at:new Date().toISOString() });
+      else sacar.push(k);
+    });
+    let err = null;
+    if (poner.length) err = (await db.from('grupos_whatsapp').upsert(poner)).error;
+    if (!err && sacar.length) err = (await db.from('grupos_whatsapp').delete().in('carrera', sacar)).error;
+    if (err){
+      boton.disabled = false;
+      msj(`<div class="aviso error">No se pudo guardar. Cada link tiene que empezar con https://chat.whatsapp.com/ (${esc(err.message)})</div>`);
+      return;
+    }
+    await vistaIngresantes();       // los saludos de la lista llevan el link
+    msj('<div class="aviso ok">Links guardados.</div>');
+  };
 
   zona.querySelectorAll('[data-carrera-ing]').forEach(b => {
     b.onclick = () => { filtroIngreso.carrera = b.dataset.carreraIng; vistaIngresantes(); };

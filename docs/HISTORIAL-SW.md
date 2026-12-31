@@ -681,4 +681,8 @@ todo una entrada con el número, la fecha y el porqué.
   v120 (30/12/2026): La Previa (`previa/`). Sus guiones van primero a la
   red, como los del inicio, para que una pregunta corregida salga al
   momento; y cambian `inicio/ingreso.js` y el panel.
+
+  v121 (31/12/2026): el grupo de ingresantes pasa de formulario a tres
+  pasos con el link. Cambia `css/pantallas/ingreso.css`, que sale de lo
+  guardado: sin subir el número la pantalla nueva llegaba sin estilos.
 ```

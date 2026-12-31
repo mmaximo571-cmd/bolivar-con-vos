@@ -66,7 +66,7 @@ const SECCIONES_PANEL = [
     enlace:'../congreso/', donde:'Congreso' },
 
   { p:'ingresantes', grupo:'agrupacion', emoji:'🙋', nombre:'Ingresantes',
-    que:'Quienes empiezan en 2027 y dejaron su WhatsApp para entrar al grupo de su carrera. Se marcan a medida que se suman.',
+    que:'Los links de los grupos de ingresantes, y quienes dejaron su WhatsApp en el formulario de antes.',
     enlace:'../ingreso/#grupo', donde:'Ingreso 2027' },
 
   { p:'previa', grupo:'agrupacion', emoji:'🎲', nombre:'La Previa',

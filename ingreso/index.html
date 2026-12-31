@@ -137,60 +137,28 @@
         </div>
       </article>
 
-      <!-- ===== EL GRUPO DE INGRESANTES (24/10/2026) =====
-           Se arma antes de que empiecen las clases para que nadie llegue
-           el primer día sin conocer a nadie, y para avisar por ahí lo que
-           la facultad publique (el curso de ingreso, las fechas). Los
-           datos van a `ingresantes` (sql/tabla-ingresantes.sql) y los ve
-           solo el equipo, en el panel. Va arriba de todo porque es lo
-           único de la pantalla que se puede hacer hoy mismo, antes de
-           que abra la inscripción. -->
+      <!-- ===== EL GRUPO DE INGRESANTES (31/12/2026) =====
+           Sin formulario: tres pasos que se tocan y el botón abre el
+           grupo de la carrera. Los links salen de `grupos_whatsapp`
+           (sql/tabla-grupos.sql) y se cargan en el panel. Va arriba de
+           todo porque es lo único que se puede hacer hoy mismo. -->
       <h2 class="titulo-seccion" id="grupo">SUMATE AL GRUPO</h2>
       <article class="modulo ingreso-grupo aparece">
-        <p class="ingreso-parrafo">Armamos un <strong>grupo de WhatsApp de
-          ingresantes</strong> por carrera: para conocerse antes de empezar,
-          preguntar lo que sea y enterarte primero de las novedades del ingreso.
-          Dejanos tu número y te sumamos.</p>
+        <p class="ingreso-parrafo">Hay un <strong>grupo de WhatsApp de
+          ingresantes</strong> por carrera, para conocerse antes de empezar y
+          preguntar lo que sea. Son tres toques y no hay que escribir nada.</p>
 
-        <p class="sin-js-aviso">Para anotarte en el grupo hace falta que el
-          navegador tenga JavaScript prendido. Si no, escribinos por Instagram.</p>
+        <p class="sin-js-aviso">Para ver los grupos hace falta que el navegador
+          tenga JavaScript prendido. Si no, escribinos por Instagram.</p>
 
-        <form id="grupo-form" class="solo-js" novalidate>
-          <div class="campo"><label for="grupo-nombre">¿Cómo te llamás?</label>
-            <input id="grupo-nombre" name="nombre" autocomplete="given-name" maxlength="80" required
-              placeholder="Como te dicen"></div>
-          <div class="campo"><label for="grupo-telefono">Tu WhatsApp</label>
-            <input id="grupo-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel"
-              maxlength="25" required placeholder="221 15 555 1234"></div>
-          <fieldset class="ingreso-carreras">
-            <legend>¿Qué carrera vas a hacer?</legend>
-            <label><input type="radio" name="carrera" value="ts" required> Trabajo Social (licenciatura o profesorado)</label>
-            <label><input type="radio" name="carrera" value="fono"> Fonoaudiología</label>
-            <label><input type="radio" name="carrera" value="tgcr"> Tecnicatura en Gestión del Riesgo</label>
-            <label><input type="radio" name="carrera" value="nose"> Todavía no sé</label>
-          </fieldset>
-          <div class="campo"><label for="grupo-localidad">¿De dónde venís? <span class="opcional">(opcional)</span></label>
-            <input id="grupo-localidad" name="localidad" autocomplete="address-level2" maxlength="80"
-              placeholder="La Plata, Berisso, Junín, Paraguay…"></div>
-          <label class="ingreso-acepto">
-            <input type="checkbox" id="grupo-acepto" required>
-            <span>Acepto que La Bolívar guarde estos datos para sumarme al grupo
-              y escribirme sobre el ingreso. Los ve solo el equipo de la
-              agrupación y no se comparten con nadie. Me puedo borrar cuando
-              quiera desde este mismo teléfono.</span>
-          </label>
-          <p class="ingreso-error" id="grupo-error" role="alert" hidden></p>
-          <button class="boton ancho" type="submit" id="grupo-mandar">Quiero entrar al grupo</button>
-        </form>
-
-        <div id="grupo-listo" class="ingreso-listo" hidden>
-          <p><strong id="grupo-listo-titulo">¡Listo, ya estás en la lista!</strong></p>
-          <p id="grupo-listo-texto">Alguien de la agrupación te va a escribir por
-            WhatsApp para sumarte al grupo. Puede tardar unos días: lo hacemos a mano.</p>
-          <div class="espacio-acciones">
-            <button class="boton borde" type="button" id="grupo-corregir">Corregir mis datos</button>
-            <button class="boton texto" type="button" id="grupo-borrar">Borrarme de la lista</button>
-          </div>
+        <div class="solo-js">
+          <ol class="et-avance" id="et-avance">
+            <li><button type="button" data-ir="1"><span>1</span>Carrera</button></li>
+            <li><button type="button" data-ir="2"><span>2</span>Por dónde vas</button></li>
+            <li><button type="button" data-ir="3"><span>3</span>Al grupo</button></li>
+          </ol>
+          <div id="et-paso"></div>
+          <button class="boton texto" type="button" id="grupo-borrar" hidden>Borrarme de la lista que completé antes</button>
         </div>
       </article>
 
@@ -602,110 +570,134 @@
     try { localStorage.setItem(LLAVE, JSON.stringify(marcados)); } catch(e){}
   }));
 
-  /* EL GRUPO DE INGRESANTES. El teléfono guarda una marca al azar y lo
-     que mandó, así la próxima vez ve «ya estás» y se puede corregir o
-     borrar sin cuenta (la base reconoce la marca, ver
-     sql/tabla-ingresantes.sql). El número completo no se guarda acá:
-     solo hace falta para mandarlo. */
+  /* EL GRUPO DE INGRESANTES, en tres pasos. Lo elegido queda en el
+     teléfono (misma llave de antes, que también miran el inicio y
+     app.js); a la base no va ningún dato de la persona. */
   const LLAVE_GRUPO = 'bolivar-ingreso-grupo';
   const leerGrupo = () => {
     try { return JSON.parse(localStorage.getItem(LLAVE_GRUPO) || '{}') || {}; }
     catch(e){ return {}; }
   };
   const guardarGrupo = g => { try { localStorage.setItem(LLAVE_GRUPO, JSON.stringify(g)); } catch(e){} };
-  const marcaGrupo = () => {
-    const g = leerGrupo();
-    if (/^[0-9a-f]{32}$/.test(g.marca || '')) return g.marca;
-    const b = new Uint8Array(16);
-    crypto.getRandomValues(b);
-    g.marca = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
-    guardarGrupo(g);
-    return g.marca;
+
+  const CARRERAS = {
+    ts:   { nombre:'Trabajo Social', curso:'lunes, miércoles y viernes, de 9 a 12 o de 17 a 20' },
+    fono: { nombre:'Fonoaudiología', curso:'martes, jueves y viernes, de 17 a 20' },
+    tgcr: { nombre:'Gestión del Riesgo', curso:'lunes, miércoles y viernes, de 17 a 20' },
+    nose: { nombre:'Todavía no sé', curso:'' }
   };
+  const MOMENTOS = { nada:'Todavía no me anoté', formulario:'Ya hice el formulario', papeles:'Ya entregué los papeles' };
+  const CIERRE_PAPELES = '2027-02-05';
 
-  const form = document.getElementById('grupo-form');
-  const listo = document.getElementById('grupo-listo');
-  const error = document.getElementById('grupo-error');
-  const mandar = document.getElementById('grupo-mandar');
-  const decirError = t => { error.textContent = t; error.hidden = !t; };
-
-  function mostrarListo(si){
-    form.hidden = si;
-    listo.hidden = !si;
-  }
-  if (leerGrupo().anotada) mostrarListo(true);
-
-  /* Lo que contesta la base, dicho para quien lo lee: el error crudo de
-     Postgres no le sirve a nadie. */
-  function motivo(err){
-    const m = String((err && err.message) || '');
-    /* Primero si la función no existe: ese mensaje de PostgREST nombra
-       los parámetros (p_nombre…) y se confundía con «falta el nombre». */
-    if (/could not find|schema cache|PGRST202|does not exist/i.test(m)) return 'Todavía no está abierta la lista. Escribinos por Instagram y te sumamos igual.';
-    if (/no parece un whatsapp/i.test(m)) return 'Ese número no parece un WhatsApp. Escribilo con la característica, por ejemplo 221 15 555 1234.';
-    if (/falta el nombre/i.test(m)) return 'Falta tu nombre.';
-    if (/demasiadas/i.test(m)) return 'Se anotó mucha gente junta. Probá de nuevo en un minuto.';
-    return 'No se pudo mandar. Fijate que tengas señal y probá de nuevo.';
+  function proximoPaso(momento){
+    const abierta = hoyISO() <= CIERRE_PAPELES;
+    if (momento === 'papeles') return 'Ya está lo pesado. Te queda el curso introductorio, del 16 de febrero al 5 de marzo.';
+    if (!abierta) return 'La inscripción cerró el 5 de febrero. Preguntá en la facultad: puede haber prórroga.';
+    if (momento === 'formulario') return 'Llevá los originales a Ventanilla de Alumnos (9 y 63, de 9 a 16), del 1 al 5 de febrero.';
+    return 'Anotate antes del viernes 5 de febrero: un formulario por internet y después los papeles. '
+      + '<a href="#tramite">Cómo se hace</a>.';
   }
 
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    decirError('');
-    const nombre = form.nombre.value.trim();
-    const telefono = form.telefono.value.trim();
-    const carrera = (form.querySelector('[name="carrera"]:checked') || {}).value;
-    const localidad = form.localidad.value.trim();
-    if (nombre.length < 2) return decirError('Falta tu nombre.'), form.nombre.focus();
-    if (telefono.replace(/\D/g, '').length < 8) return decirError('Falta tu WhatsApp, con la característica.'), form.telefono.focus();
-    if (!carrera) return decirError('Elegí la carrera (o «Todavía no sé»).');
-    if (!document.getElementById('grupo-acepto').checked) return decirError('Para anotarte tenés que aceptar que guardemos los datos.');
+  const zonaPaso = document.getElementById('et-paso');
+  const avance = document.getElementById('et-avance');
+  const borrar = document.getElementById('grupo-borrar');
+  let links = null;           // null: todavía no llegaron
+  let paso = 1;
 
-    mandar.disabled = true; mandar.textContent = 'Mandando…';
-    try {
-      const { error: err } = await db.rpc('anotar_ingresante', {
-        p_marca: marcaGrupo(), p_nombre: nombre, p_telefono: telefono,
-        p_carrera: carrera, p_localidad: localidad });
-      if (err) throw err;
-      const g = leerGrupo();
-      Object.assign(g, { anotada: true, nombre, carrera, localidad });
+  const opciones = (mapa, atributo, elegida) => Object.keys(mapa).map(k => `
+    <button type="button" class="et-opcion" ${atributo}="${k}" aria-pressed="${elegida === k}">
+      ${mapa[k].nombre || mapa[k]}</button>`).join('');
+
+  function llegada(g){
+    const c = CARRERAS[g.carrera];
+    const link = links && links[g.carrera];
+    const amigo = 'https://wa.me/?text=' + encodeURIComponent(
+      '¿Entrás a la facu en 2027? Acá está el grupo de ingresantes: https://labolivarconvos.ar/ingreso/?de=grupo-amigo#grupo');
+    return `
+      <p class="et-proximo"><strong>Tu próximo paso.</strong> ${proximoPaso(g.momento)}</p>
+      ${c.curso ? `<p class="et-curso">Tu curso introductorio: ${c.curso}.</p>` : ''}
+      ${link ? `<a class="boton ancho" data-entrar href="${link}" target="_blank" rel="noopener">Entrar al grupo${g.carrera === 'nose' ? '' : ' de ' + c.nombre} ↗
+          <span class="solo-lectores">(abre WhatsApp en otra pestaña)</span></a>`
+        : links ? `<p>El link de este grupo todavía no está cargado. Escribinos y te sumamos.</p>
+          <a class="boton ancho" data-entrar href="https://www.instagram.com/SimonBolivarfts" target="_blank" rel="noopener">Escribinos por Instagram ↗</a>`
+        : '<p>Buscando el grupo…</p>'}
+      <div class="et-extras">
+        <a class="boton borde ancho" href="../previa/">Jugar La Previa</a>
+        <a class="boton borde ancho" href="${amigo}" target="_blank" rel="noopener">Pasáselo a quien entra con vos ↗</a>
+      </div>`;
+  }
+
+  function dibujar(foco){
+    const g = leerGrupo();
+    const listoHasta = !CARRERAS[g.carrera] ? 1 : !MOMENTOS[g.momento] ? 2 : 3;
+    paso = Math.min(paso, listoHasta);
+    avance.querySelectorAll('button').forEach(b => {
+      const n = Number(b.dataset.ir);
+      b.disabled = n > listoHasta;
+      b.classList.toggle('hecho', n < paso);
+      if (n === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    const titulo = ['¿Qué carrera vas a hacer?', '¿Por dónde vas?', '¡Listo! Entrá al grupo'][paso - 1];
+    zonaPaso.innerHTML = `<div class="et-contenido">
+      <h3 class="et-titulo" tabindex="-1">${titulo}</h3>
+      ${paso === 1 ? `<div class="et-opciones">${opciones(CARRERAS, 'data-carrera', g.carrera)}</div>`
+      : paso === 2 ? `<div class="et-opciones">${opciones(MOMENTOS, 'data-momento', g.momento)}</div>`
+      : llegada(g)}
+    </div>`;
+    if (foco) zonaPaso.querySelector('.et-titulo').focus({ preventScroll:true });
+    borrar.hidden = !(g.anotada && g.nombre);
+  }
+
+  zonaPaso.addEventListener('click', ev => {
+    const opcion = ev.target.closest('[data-carrera], [data-momento]');
+    const g = leerGrupo();
+    if (opcion){
+      if (opcion.dataset.carrera){ g.carrera = opcion.dataset.carrera; paso = 2; }
+      else { g.momento = opcion.dataset.momento; paso = 3; }
+      guardarGrupo(g);
+      return dibujar(true);
+    }
+    if (ev.target.closest('[data-entrar]') && links && links[g.carrera]){
+      g.anotada = true;
       guardarGrupo(g);
       if (typeof anotarHito === 'function') anotarHito('ingreso-grupo');
-      document.getElementById('grupo-listo-titulo').textContent = '¡Listo, ' + nombre + ', ya estás en la lista!';
-      mostrarListo(true);
-    } catch(e){
-      decirError(motivo(e));
-    } finally {
-      mandar.disabled = false; mandar.textContent = 'Quiero entrar al grupo';
     }
   });
-
-  /* Corregir vuelve al formulario con lo que había. El número no está
-     guardado, así que se vuelve a escribir: al mandar, la base pisa la
-     fila de esta misma marca. */
-  document.getElementById('grupo-corregir').addEventListener('click', () => {
-    const g = leerGrupo();
-    form.nombre.value = g.nombre || '';
-    form.localidad.value = g.localidad || '';
-    const r = form.querySelector('[name="carrera"][value="' + (g.carrera || '') + '"]');
-    if (r) r.checked = true;
-    mostrarListo(false);
-    form.telefono.focus();
+  avance.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ir]');
+    if (b){ paso = Number(b.dataset.ir); dibujar(true); }
   });
 
-  document.getElementById('grupo-borrar').addEventListener('click', async function(){
-    if (!confirm('¿Te borramos de la lista del grupo? Si ya te sumamos, salí del grupo desde WhatsApp.')) return;
-    this.disabled = true;
+  /* Quien vuelve con todo elegido cae directo en el botón. */
+  paso = 3;
+  dibujar(false);
+  (async () => {
+    const hay = {};
     try {
-      const { error: err } = await db.rpc('borrar_ingresante', { p_marca: marcaGrupo() });
-      if (err) throw err;
-      guardarGrupo({});
-      form.reset();
-      mostrarListo(false);
-      decirError('');
+      const { data } = await db.from('grupos_whatsapp').select('*');
+      (data || []).forEach(g => {
+        if (/^https:\/\/chat\.whatsapp\.com\/[\w?=&.-]+$/.test(g.link || '')) hay[g.carrera] = g.link;
+      });
+    } catch(e){}
+    links = hay;
+    if (paso === 3) dibujar(false);
+  })();
+
+  /* Quien completó el formulario de antes se puede seguir borrando. */
+  borrar.addEventListener('click', async () => {
+    if (!confirm('¿Te borramos de la lista? Si ya estás en el grupo, salí desde WhatsApp.')) return;
+    borrar.disabled = true;
+    try {
+      const g = leerGrupo();
+      const { error } = await db.rpc('borrar_ingresante', { p_marca: g.marca });
+      if (error) throw error;
+      delete g.nombre; delete g.marca; delete g.localidad; delete g.anotada;
+      guardarGrupo(g);
+      dibujar(false);
       alert('Listo, ya no estás en la lista.');
     } catch(e){
       alert('No se pudo borrar. Fijate que tengas señal y probá de nuevo.');
-    } finally { this.disabled = false; }
+    } finally { borrar.disabled = false; }
   });
 })();
 </script>

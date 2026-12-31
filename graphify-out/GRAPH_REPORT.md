@@ -1,17 +1,17 @@
-# Graph Report - bolivar-con-vos  (2026-12-30)
+# Graph Report - bolivar-con-vos  (2026-12-31)
 
 ## Corpus Check
-- 191 files · ~453,238 words
+- 192 files · ~453,644 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .geojson 4, .bin 3)
 
 ## Summary
-- 1689 nodes · 2684 edges · 174 communities (115 shown, 59 thin omitted)
+- 1691 nodes · 2685 edges · 176 communities (116 shown, 60 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 131 edges (avg confidence: 0.85)
 - Token cost: 349,538 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ccac322e`
+- Built from commit: `d5654692`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -169,14 +169,16 @@
 - semana.js
 - materias.js
 - public.guardar_semana
+- recomendados.js
+- tabla-grupos.sql
 
 ## God Nodes (most connected - your core abstractions)
 1. `dibujar()` - 21 edges
 2. `pintarNav()` - 20 edges
 3. `Pantalla Mi año (carrera)` - 19 edges
 4. `Pantalla Inicio` - 17 edges
-5. `public.guardar_semana()` - 15 edges
-6. `abrir()` - 15 edges
+5. `abrir()` - 15 edges
+6. `public.guardar_semana()` - 15 edges
 7. `pintar()` - 14 edges
 8. `elegir()` - 13 edges
 9. `actualizar()` - 12 edges
@@ -206,7 +208,7 @@
 - **Pantallas que muestran publicaciones de la agenda** — tabla_publicaciones, index_proximodelaagenda, index_calendario_mes, agenda_index_traer, agenda_index_detalle_publicacion, carrera_index_vistanueva [INFERRED 0.85]
 - **El Panel edita el contenido que leen las pantallas públicas** — panel_index, tramites_index, quienes_index, consejo_index, anatomo_index, catedras_index, estudiemos_index [INFERRED 0.95]
 
-## Communities (174 total, 59 thin omitted)
+## Communities (176 total, 60 thin omitted)
 
 ### Community 0 - "La carrera se elige una vez (bolivar-carrera-v2)"
 Cohesion: 0.14
@@ -541,8 +543,8 @@ Cohesion: 0.24
 Nodes (9): conPaciencia(), guardarEnMemoria(), memoriaDe(), Pantalla Glosario universitario, subirFoto / achicarFoto (storage fotos), vistaQuienes (editor Quiénes somos), Pantalla Quiénes somos, Bucket Supabase fotos (+1 more)
 
 ### Community 135 - "buscador.js"
-Cohesion: 0.12
-Nodes (18): buscar(), entrada, GLOSARIO, listaRes, PALABRAS_DE_PANTALLA, pedirCatedras(), pedirFichas(), pedirMaterias() (+10 more)
+Cohesion: 0.15
+Nodes (14): buscar(), entrada, GLOSARIO, listaRes, PALABRAS_DE_PANTALLA, pedirCatedras(), pedirFichas(), pedirMaterias() (+6 more)
 
 ### Community 136 - "programas.js"
 Cohesion: 0.26
@@ -668,16 +670,20 @@ Nodes (7): elegirCarrera(), elegirMaterias(), elegirVerano(), emergente(), pinta
 Cohesion: 0.32
 Nodes (5): cargarPlanes(), materiaDeNombre(), palabrasDeMateria(), PLANES_DE_MATERIAS, todasLasMaterias()
 
+### Community 174 - "recomendados.js"
+Cohesion: 0.60
+Nodes (4): elegirRecomendados(), GRUPOS_LME, pedirRecomendados(), pintarRecomendados()
+
 ## Knowledge Gaps
 - **54 isolated node(s):** `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)`, `Estudiemos: material de los grupos de estudio`, `Vista plan (Mi año)` (+49 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 551 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **59 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 553 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Pantalla Fonoteca (práctica de audiogramas)` connect `Pantalla Estudiemos (landing de herramientas)` to `pintarNav`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Are the 19 inferred relationships involving `dibujar()` (e.g. with `vistaAgenda()` and `vistaAvisanos()`) actually correct?**
   _`dibujar()` has 19 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Congelamiento de código (16-17/9)`, `anotar(): registro de visitas, búsquedas y errores`, `Prefijos de archivo (pantalla-, material-, texto-, idea-)` to the rest of the system?**
@@ -685,8 +691,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `La carrera se elige una vez (bolivar-carrera-v2)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Why does `Fonoteca oculta en Estudiemos (oculta:true, v71)` connect `Pantalla Estudiemos (landing de herramientas)` to `estudiemos/portada.js`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `abrir()` (e.g. with `geometriaUsable()` and `estado()`) actually correct?**
+  _`abrir()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Pantalla Info útil (trámites y FAQ)` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `estado()` connect `estudiemos/portada.js` to `Component`, `cartografias.js`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._

@@ -23,6 +23,7 @@ export const TABLAS = {
     { id:1, tipo:'fecha', titulo:'Mesa de finales', cuerpo:'Llevá el DNI.', fecha_desde:'2027-02-22', fecha_hasta:'2027-02-26', publicado:true, creado_at:'2026-12-20T12:00:00Z' },
     { id:2, tipo:'novedad', titulo:'Curso introductorio', cuerpo:'Del 16/2 al 5/3.', publicado:true, creado_at:'2026-12-22T12:00:00Z' }],
   posteos_ig: [{ id:1, permalink:'https://www.instagram.com/p/abc/', epigrafe:'Hola', imagen:'x.jpg', imagenes:[], publicado_at:'2026-12-20T12:00:00Z' }],
+  grupos_whatsapp: [{ carrera:'ts', link:'https://chat.whatsapp.com/DePrueba' }],
   congreso_mesas: [{ id:1, titulo:'Mesa de salud', fecha:'2027-01-15', hora:'10:00', lugar:'Aula 1', publicada:true, eje:'salud', expositores:[] }],
 };
 
