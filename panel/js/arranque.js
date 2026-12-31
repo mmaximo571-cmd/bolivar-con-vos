@@ -190,7 +190,7 @@
        materiales:vistaMateriales, guia:vistaGuia, avisanos:vistaAvisanos,
        quienes:vistaQuienes, consejo:vistaConsejo, registro:vistaRegistro,
        categorias:vistaCategorias, catedras:vistaCatedras, riesgo:vistaRiesgo,
-       cartografias:vistaCartografias,
+       cartografias:vistaCartografias, consejosmateria:vistaConsejosMateria,
        instagram:vistaInstagram, buzon:vistaBuzon, congreso:vistaCongreso,
        ingresantes:vistaIngresantes, previa:vistaPrevia }[actual])())
       /* SI LA VISTA SE CAE, QUE LO DIGA.

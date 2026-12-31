@@ -57,6 +57,10 @@ const SECCIONES_PANEL = [
     que:'El texto, las fotos y las redes de la página de presentación de la agrupación.',
     enlace:'../quienes/', donde:'Quiénes somos' },
 
+  { p:'consejosmateria', grupo:'agrupacion', emoji:'💡', nombre:'Consejos de materias',
+    que:'Lo que deja quien ya cursó una materia espera acá: nada sale en la página de la materia sin que alguien lo lea.',
+    enlace:'../materia/', donde:'Materias' },
+
   { p:'consejo', grupo:'agrupacion', emoji:'🏛', nombre:'Consejo',
     que:'Quién nos representa en el Consejo Directivo y qué se consiguió ahí.',
     enlace:'../consejo/', donde:'Consejo' },
