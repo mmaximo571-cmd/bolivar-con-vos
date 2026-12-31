@@ -9,9 +9,63 @@ Si algo de acá quedó viejo, se corrige acá mismo al cerrar la sesión.
 
 ---
 
+## El salto de escala, por frentes (28/12 al 5/3)
+
+**Esta sección manda sobre el cronograma del 8/11, que queda abajo como
+respaldo.** El plan completo está en el documento «La Bolívar con vos:
+salto de escala» (https://claude.ai/artifact/5MAoMQNiii3LTWr8boqjMb,
+privado de Máximo). Lo decidido el 28/12: crecer adentro de la FTS y
+sumar funciones nuevas. Artes va en un proyecto aparte.
+
+**El salto:** que la app la llene el equipo, que cada una de las 94
+materias tenga su lugar y que aguante la entrada de una camada entera.
+
+| Frente | Estado al 31/12 |
+|---|---|
+| 0. Cimientos | ✅ inicio y panel en módulos, pruebas automáticas (v118) |
+| 1. Mi semana | boceto en `semana/`, sin enlazar; falta probarlo con 5 estudiantes |
+| 2. Página por materia | ✅ `materia/` publicada (PR 27) |
+| 3. Carga del equipo | PR 26 abierto; **después** de unir, correr `sql/tabla-horarios.sql` |
+| 4. Contenido de primer año | 1 guía de 23; falta quién las escriba |
+| 5. Ingreso y difusión | La Previa ✅ (v120); el grupo en tres pasos, PR 31 en borrador: pide `sql/tabla-grupos.sql` y los links |
+| 6. Avisos por carrera y materia | sin empezar, previsto para el 25/1 |
+| 7. Medición | ✅ teléfonos por semana y «¿Te sirvió?» (v119) |
+| 8. Funciones nuevas | Consejos: PR 28, pide `sql/tabla-consejos-materia.sql`. Calendario suscribible: PR 29. Armá tu horario: espera los horarios 2027 |
+
+**El calendario:** 28/12 al 10/1, frente 0 y arranca el 7; 11/1 al 24/1,
+frentes 2, 3 y 1; 25/1 al 7/2, frentes 5, 6 y 8; 8/2 al 15/2, prueba
+general en teléfonos (**desde el 8/2 no entra nada nuevo**); 16/2 al
+5/3, lanzamiento en el curso introductorio.
+
+**Para no pisarse:** un hilo por frente y no más de tres tocando código a
+la vez. `VERSION` de `sw.js` y `graphify-out/` se actualizan al unir, no
+en cada rama: el PR 29 chocó justo por eso.
+
+**Las metas al 15/3** (leídas de la base el 31/12):
+
+| | 8/11 | 31/12 | 15/3 |
+|---|---|---|---|
+| Ingresantes anotados | 0 | 32 | 300 |
+| Avisos prendidos | 112 | 130 | 250 |
+| Guías de primer año | 1 | 1 | 23 |
+| Pedidos de Decilo sin responder | 2 | 2 (los del 21 y 25/10) | 0, y en menos de 48 h |
+| Teléfonos por semana | no se medía | 115 desde el 28/12, semana sin cerrar | se fija en enero |
+
+**Lo que está abierto:**
+- **Cuatro nombres antes del 10/1:** guías y fichas; horarios y fechas;
+  Decilo y avisos; recibir en el curso. Sin eso las páginas de materia
+  salen casi vacías.
+- **Los 32 anotados figuran todos con `en_el_grupo` en falso:** hay que
+  escribirles, o tildarlos en el panel si ya se los sumó.
+- **La meta de 300 se queda sin medida si se une el PR 31**, que saca el
+  formulario. Antes hay que elegir otra cuenta.
+
+---
+
 ## Hacia el ingreso 2027 (de acá a febrero) · evaluación del 8/11
 
-**Esta sección manda sobre el resto de la bitácora desde el 8/11.** Las
+**Desde el 28/12 manda la sección de arriba; esta sigue valiendo para el
+detalle de lo hecho y el porqué.** Las
 elecciones se ganaron. El porqué de todo lo que sigue, con los números
 leídos de Supabase ese día, está en `docs/EVALUACION-NOV-2026.md`: se
 abre cuando haya que discutir una decisión, no en cada sesión.
@@ -68,7 +122,8 @@ visitas. De 17.637 visitas, 12 trajeron `?de=`.
    la página de la FTS desde la nube hay un entorno propio,
    `bolivar-con-vos`, con `trabajosocial.unlp.edu.ar` y `unlp.edu.ar`.
 2. **Decilo tiene dos pedidos sin contestar** (21 y 25/10).
-3. **Fechas se termina el 18/12**: no hay nada de 2027 cargado.
+3. ~~Fechas se termina el 18/12~~ ✅ **el calendario académico 2027 está
+   cargado** (visto en la base el 31/12).
 4. Novedad con aviso de las mesas de noviembre (inscripción 9 al 12/11).
 
 **La propuesta de esquema (falta el visto de Máximo):**
