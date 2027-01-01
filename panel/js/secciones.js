@@ -37,6 +37,10 @@ const SECCIONES_PANEL = [
     que:'Fechas, novedades y las alarmas de inscripción y de mesas de final.',
     enlace:'../agenda/', donde:'Agenda' },
 
+  { p:'materias', grupo:'estudio', emoji:'🗓', nombre:'Materias',
+    que:'Qué tiene cada materia y qué le falta: horarios, guía, programa, cátedra y material. Desde acá se cargan los horarios y las guías.',
+    enlace:'../donde-curso/', donde:'Dónde curso' },
+
   { p:'materiales', grupo:'estudio', emoji:'📚', nombre:'Estudiemos',
     que:'Apuntes, resúmenes, programas y grupos de estudio, ordenados por materia.',
     enlace:'../estudiemos/', donde:'Estudiemos' },
@@ -46,7 +50,7 @@ const SECCIONES_PANEL = [
     enlace:'../carrera/', donde:'Mi carrera' },
 
   { p:'guia', grupo:'estudio', emoji:'🧠', nombre:'Guía de materia',
-    que:'La guía de cursada de Anatomofisiología: módulos, fechas clave y trabajos prácticos.',
+    que:'La guía de cursada de cada materia: programa por módulos, fechas clave, prácticos y cómo se aprueba.',
     enlace:'../anatomo/', donde:'Anatomofisiología' },
 
   { p:'catedras', grupo:'estudio', emoji:'✉️', nombre:'Cátedras',
@@ -56,6 +60,10 @@ const SECCIONES_PANEL = [
   { p:'quienes', grupo:'agrupacion', emoji:'✊', nombre:'Quiénes somos',
     que:'El texto, las fotos y las redes de la página de presentación de la agrupación.',
     enlace:'../quienes/', donde:'Quiénes somos' },
+
+  { p:'consejosmateria', grupo:'agrupacion', emoji:'💡', nombre:'Consejos de materias',
+    que:'Lo que deja quien ya cursó una materia espera acá: nada sale en la página de la materia sin que alguien lo lea.',
+    enlace:'../materia/', donde:'Materias' },
 
   { p:'consejo', grupo:'agrupacion', emoji:'🏛', nombre:'Consejo',
     que:'Quién nos representa en el Consejo Directivo y qué se consiguió ahí.',

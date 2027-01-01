@@ -5,7 +5,8 @@
   "scripts": {
     "estatico": "node estatico.mjs",
     "pantallas": "node pantallas.mjs",
-    "todo": "node estatico.mjs && node pantallas.mjs"
+    "calendario": "node calendario.mjs",
+    "todo": "node estatico.mjs && node calendario.mjs && node pantallas.mjs"
   },
   "dependencies": {
     "acorn": "8.19.2",

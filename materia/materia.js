@@ -8,7 +8,7 @@
 
    Sin `?m=` es la lista de materias, para elegir.
 
-   DEJADO LUGAR: los consejos de quien ya la cursó van en `#mat-consejos`.
+   Los consejos de quien ya la cursó los dibuja `consejos.js`.
    ============================================================ */
 (async function paginaDeMateria(){
   document.getElementById('cabecera').innerHTML = htmlCabecera();
@@ -101,22 +101,12 @@
     }) || null;
   }
 
-  /* El archivo de «Dónde curso». Trabajo Social y el Profesorado vienen
-     sin código, así que esas filas se cruzan por nombre. */
+  /* Los mismos horarios que «Dónde curso». Trabajo Social suma los del
+     Profesorado. Una clase cargada sin código se cruza por nombre. */
   async function leerHorariosDeLaMateria(){
-    const r = await fetch('../donde-curso/horarios.csv');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const de = { 'Lic. en Trabajo Social':'ts', 'Profesorado en Trabajo Social':'ts',
-                 'Tecn. en Gestión Com. del Riesgo':'tgcr', 'Lic. en Fonoaudiología':'fono' };
-    const dato = v => { v = (v || '').trim(); return v === '-' ? '' : v; };
-    const campos = linea => (linea.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || [])
-      .map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
-    return (await r.text()).split(/\r?\n/).slice(1).map(campos)
-      .filter(f => de[dato(f[0])] === carrera &&
-                   (dato(f[2]) ? dato(f[2]) === cod : esEsta(dato(f[3]))))
-      .map(f => ({ docente:dato(f[4]), tipo:dato(f[5]), dia:dato(f[6]),
-                   ini:dato(f[7]), fin:dato(f[8]), aula:dato(f[9]) }))
-      .filter(c => c.dia);
+    return (await traerHorarios(db, '../')).filter(h =>
+      (h.carrera === carrera || (carrera === 'ts' && h.carrera === 'prof')) &&
+      (h.cod ? h.cod === cod : esEsta(h.materia)));
   }
 
   /* Las fichas salen de las tarjetas de `estudiemos/fichas/`, que dicen
@@ -162,7 +152,7 @@
             <span>${esc([h.tipo, h.aula || 'Aula a confirmar'].filter(Boolean).join(' · '))}</span></li>`).join('')}
         </ul>
         <p class="letra-chica">${docentes.length ? esc(docentes.join(' · ')) + '. ' : ''}Horarios del
-          ciclo 2026. <a href="../donde-curso/">Guardalos en Dónde curso</a>.</p>`));
+          ciclo ${Math.max(...d.horarios.map(h => h.ciclo || 2026))}. <a href="../donde-curso/">Guardalos en Dónde curso</a>.</p>`));
     } else faltan.push('los horarios');
 
     const c = d.catedra;
@@ -203,6 +193,8 @@
       partes.push(bloque('PARA ESTUDIAR', `<div class="lista">${estudiar.join('')}</div>`));
     else faltan.push('fichas y apuntes');
 
+    partes.push('<div id="mat-consejos"></div>');
+
     partes.push(bloque('FECHAS', `
       ${(d.fechas || []).length ? `<div class="lista">${d.fechas.map(p => tarjeta(
         '../agenda/?id=' + p.id, p.suspendido ? 'Suspendido' : 'Fecha', p.titulo,
@@ -220,10 +212,10 @@
       <p class="bajada">${esc(NOMBRE_CARRERA[carrera])}${m.profesorado ? ' (Profesorado)' : ''} ·
         <a href="./?c=${esc(carrera)}">todas las materias</a></p>
       ${partes.join('')}
-      <div id="mat-consejos" hidden></div>
       ${faltan.length ? `<p class="letra-chica mat-falta">Todavía no tenemos ${esc(enFrase(faltan))} de
         esta materia. Si lo tenés, pasanoslo por
         <a href="https://www.instagram.com/SimonBolivarfts" target="_blank" rel="noopener">Instagram</a>.</p>` : ''}`;
+    document.getElementById('mat-consejos').replaceWith(consejosDeMateria(carrera, m.cod));
   }
 
   function enFrase(cosas){

@@ -9,6 +9,11 @@
 .mat-unidad summary{cursor:pointer;font-weight:700;min-height:28px}
 .mat-unidad ul{margin:10px 0 0;padding-left:19px;font-size:var(--letra-nota);line-height:1.5}
 .mat-unidad li{margin-bottom:6px;overflow-wrap:anywhere}
+ul.mat-consejos{list-style:none;margin:0;padding:0}
+.mat-consejos li{border-left:3px solid var(--linea);padding-left:12px;margin-bottom:14px}
+.mat-consejos p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.mat-consejos span{color:var(--texto-suave);font-size:var(--letra-nota)}
+.mat-consejo-form{margin-top:12px}
 .mat-falta{margin-top:26px}
 .mat-fila{display:block;margin-bottom:8px}
 .mat-fila h3{margin:0;font-size:var(--letra-base)}

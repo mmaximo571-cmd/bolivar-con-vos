@@ -146,7 +146,8 @@ const VISTAS_VISOR = {
   try {
     const { data, error } = await conPaciencia(
       db.from('guia_materia').select('*')
-        .eq('carrera','fono').eq('materia_cod','812').maybeSingle());
+        .eq('carrera','fono').eq('materia','Anatomofisiología Fonoaudiológica')
+        .maybeSingle());
     if (error) throw error;
     g = data;
   } catch(e){
