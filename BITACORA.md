@@ -25,12 +25,12 @@ materias tenga su lugar y que aguante la entrada de una camada entera.
 | 0. Cimientos | ✅ inicio y panel en módulos, pruebas automáticas (v118) |
 | 1. Mi semana | boceto en `semana/`, sin enlazar; falta probarlo con 5 estudiantes |
 | 2. Página por materia | ✅ `materia/` publicada (PR 27) |
-| 3. Carga del equipo | PR 26 abierto; **después** de unir, correr `sql/tabla-horarios.sql` |
+| 3. Carga del equipo | ✅ PR 26 publicado y `sql/tabla-horarios.sql` corrido el 31/12; la tabla está vacía y la app muestra los horarios de 2026 hasta que se carguen los de 2027 |
 | 4. Contenido de primer año | 1 guía de 23; falta quién las escriba |
 | 5. Ingreso y difusión | La Previa ✅ (v120); el grupo en tres pasos, PR 31 en borrador: pide `sql/tabla-grupos.sql` y los links |
 | 6. Avisos por carrera y materia | sin empezar, previsto para el 25/1 |
 | 7. Medición | ✅ teléfonos por semana y «¿Te sirvió?» (v119) |
-| 8. Funciones nuevas | Consejos: PR 28, pide `sql/tabla-consejos-materia.sql`. Calendario suscribible: PR 29. Armá tu horario: espera los horarios 2027 |
+| 8. Funciones nuevas | Consejos ✅ (PR 28, SQL corrido el 31/12). Calendario suscribible ✅ (PR 29). Armá tu horario: espera los horarios 2027 |
 
 **El calendario:** 28/12 al 10/1, frente 0 y arranca el 7; 11/1 al 24/1,
 frentes 2, 3 y 1; 25/1 al 7/2, frentes 5, 6 y 8; 8/2 al 15/2, prueba
@@ -52,6 +52,8 @@ en cada rama: el PR 29 chocó justo por eso.
 | Teléfonos por semana | no se medía | 115 desde el 28/12, semana sin cerrar | se fija en enero |
 
 **Lo que está abierto:**
+- **Ninguna cuenta tiene el rol `equipo`** (31/12: 649 `estudiante`, 1
+  `comunicacion`). Sin él no se cargan horarios ni se aprueban consejos.
 - **Cuatro nombres antes del 10/1:** guías y fichas; horarios y fechas;
   Decilo y avisos; recibir en el curso. Sin eso las páginas de materia
   salen casi vacías.
