@@ -52,8 +52,9 @@ en cada rama: el PR 29 chocó justo por eso.
 | Teléfonos por semana | no se medía | 115 desde el 28/12, semana sin cerrar | se fija en enero |
 
 **Lo que está abierto:**
-- **Ninguna cuenta tiene el rol `equipo`** (31/12: 649 `estudiante`, 1
-  `comunicacion`). Sin él no se cargan horarios ni se aprueban consejos.
+- **Una sola cuenta tiene el rol `equipo`** (1/1: la que era
+  `comunicacion`; las otras 649 son `estudiante`). Quien cargue horarios
+  o apruebe consejos lo va a necesitar.
 - **Cuatro nombres antes del 10/1:** guías y fichas; horarios y fechas;
   Decilo y avisos; recibir en el curso. Sin eso las páginas de materia
   salen casi vacías.
